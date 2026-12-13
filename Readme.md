@@ -1,6 +1,6 @@
 # Zachary Ryan — Cybersecurity Portfolio
 
-> U.S. Navy veteran and Robert Morris University cybersecurity student focused on security operations, AI security, research, governance, risk, and compliance.
+> Incoming Cybersecurity master’s student at Brown University, Associate AI Security Engineer, and U.S. Navy veteran focused on AI security and research.
 
 [**View the live portfolio**](https://zachary200114.github.io/) · [View résumé](assets/Zachary-Ryan-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/zachary-ryan01/) · [GitHub](https://github.com/Zachary200114)
 
@@ -93,6 +93,6 @@ Then open [http://localhost:8000](http://localhost:8000) in a browser.
 - [Portfolio](https://zachary200114.github.io/)
 - [LinkedIn](https://www.linkedin.com/in/zachary-ryan01/)
 - [GitHub](https://github.com/Zachary200114)
-- [Email](mailto:Zxrst175@mail.rmu.edu)
+- [Email](mailto:Zachary_Ryan@Brown.edu)
 
 © 2026 Zachary Ryan. All rights reserved.

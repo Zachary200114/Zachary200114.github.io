@@ -6,18 +6,18 @@
     <title>Zachary Ryan - Portfolio</title>
     <meta
       name="description"
-      content="Cybersecurity Student at RMU | U.S. Navy Veteran focused on security operations, AI security, research, governance, risk, and compliance."
+      content="Incoming Cybersecurity master’s student at Brown University, Associate AI Security Engineer, and U.S. Navy veteran focused on AI security and research."
     />
     <link rel="icon" href="assets/final-profile-picture.png" type="image/png" />
 
     <!-- OpenGraph / Social Preview -->
     <meta
       property="og:title"
-      content="Zachary Ryan – Cybersecurity Student at RMU | U.S. Navy Veteran"
+      content="Zachary Ryan – Incoming Brown Cybersecurity Master’s Student | Associate AI Security Engineer"
     />
     <meta
       property="og:description"
-      content="Cybersecurity Student at RMU | U.S. Navy Veteran focused on security operations, AI security, research, governance, risk, and compliance."
+      content="Incoming Cybersecurity master’s student at Brown University, Associate AI Security Engineer, and U.S. Navy veteran focused on AI security and research."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://zachary200114.github.io/" />
@@ -40,7 +40,7 @@
     />
     <meta
       name="twitter:description"
-      content="Cybersecurity Student at RMU | U.S. Navy Veteran with projects and experience in security operations, AI security, governance, risk, and compliance."
+      content="Incoming Cybersecurity master’s student at Brown University, Associate AI Security Engineer, and U.S. Navy veteran focused on AI security and research."
     />
     <meta
       name="twitter:image"
@@ -1357,10 +1357,6 @@
         border-right: 0;
       }
 
-      .tech-stack-category:nth-last-child(-n + 2) {
-        border-bottom: 0;
-      }
-
       .tech-stack-category:last-child {
         border-bottom: 0;
       }
@@ -1449,8 +1445,7 @@
 
         .tech-stack-category,
         .tech-stack-category:nth-child(2n),
-        .tech-stack-category--wide,
-        .tech-stack-category:nth-last-child(-n + 2) {
+        .tech-stack-category--wide {
           grid-column: auto;
           padding: 1rem;
           border-right: 0;
@@ -1469,6 +1464,20 @@
       }
 
       /* EDUCATION */
+      .education-cards {
+        display: grid;
+        grid-auto-rows: 1fr;
+        gap: 1.5rem;
+        max-width: calc(750px + 4rem + 2px);
+        margin: 1.5rem auto 0;
+      }
+
+      .education-cards .education-card {
+        max-width: none;
+        margin: 0;
+        min-width: 0;
+      }
+
       .education-card {
         position: relative;
         max-width: 750px;
@@ -1513,12 +1522,9 @@
         font-size: 0.9rem;
       }
 
-      .education-highlights {
-        margin-top: 0.75rem;
-        padding-left: 1.2rem;
-        list-style-type: disc;
-        line-height: 1.8;
-        font-size: 0.96rem;
+      .education-honors {
+        margin-top: 0.5rem;
+        line-height: 1.6;
       }
 
       /* EXPERIENCE */
@@ -1629,6 +1635,50 @@
         line-height: 1.8;
       }
 
+      .company-roles {
+        margin-top: 1.5rem;
+      }
+
+      .company-role {
+        position: relative;
+        padding-left: 1.25rem;
+        border-left: 2px solid var(--card-border);
+      }
+
+      .company-role::before {
+        content: "";
+        position: absolute;
+        top: 0.4rem;
+        left: -5px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent-color);
+      }
+
+      .company-role + .company-role {
+        margin-top: 2rem;
+      }
+
+      .company-role + .company-role::after {
+        content: "";
+        position: absolute;
+        top: -1rem;
+        left: 1.25rem;
+        right: 0;
+        border-top: 1px solid var(--card-border);
+        pointer-events: none;
+      }
+
+      .company-role .experience-role {
+        margin-top: 0;
+        font-weight: 600;
+      }
+
+      .company-role ul {
+        margin-bottom: 0;
+      }
+
       @media (max-width: 850px) {
         .experience-timeline {
           gap: 1.35rem;
@@ -1719,7 +1769,6 @@
       }
 
       /* Consistent breathing room between accomplishment bullets site-wide. */
-      .education-highlights > li + li,
       .experience-card ul > li + li,
       .publication-card ul > li + li,
       .projects-progress-copy ul > li + li,
@@ -2055,75 +2104,75 @@
         color: var(--muted-text);
       }
 
-      body.dark #skills .skill-item:nth-child(1) {
+      body.dark #skills .skill-item[data-skill="python"] {
         --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/python.svg");
       }
 
-      body.dark #skills .skill-item:nth-child(2) {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/sqlite.svg");
+      body.dark #skills .skill-item[data-skill="pytorch"] {
+        --dark-skill-icon: url("assets/skill-icons/pytorch.svg");
       }
 
-      body.dark #skills .skill-item:nth-child(3) {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/gnubash.svg");
+      body.dark #skills .skill-item[data-skill="nodejs"] {
+        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/nodedotjs.svg");
       }
 
-      body.dark #skills .skill-item:nth-child(4) {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/lucide-static@1.27.0/icons/terminal.svg");
+      body.dark #skills .skill-item[data-skill="mcp"] {
+        --dark-skill-icon: url("assets/skill-icons/mcp.svg");
       }
 
-      body.dark #skills .skill-item:nth-child(5) {
+      body.dark #skills .skill-item[data-skill="ai-security"] {
+        --dark-skill-icon: url("assets/skill-icons/ai-security.svg");
+      }
+
+      body.dark #skills .skill-item[data-skill="javascript"] {
+        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/javascript.svg");
+      }
+
+      body.dark #skills .skill-item[data-skill="typescript"] {
         --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/typescript.svg");
       }
 
-      body.dark #skills .skill-item:nth-child(6) {
+      body.dark #skills .skill-item[data-skill="transformers"] {
+        --dark-skill-icon: url("assets/skill-icons/transformers.svg");
+      }
+
+      body.dark #skills .skill-item[data-skill="model-evaluation"] {
+        --dark-skill-icon: url("assets/skill-icons/model-evaluation.svg");
+      }
+
+      body.dark #skills .skill-item[data-skill="dynamics365"] {
+        --dark-skill-icon: url("assets/skill-icons/dynamics365.svg");
+      }
+
+      body.dark #skills .skill-item[data-skill="azuredevops"] {
+        --dark-skill-icon: url("assets/skill-icons/azuredevops.svg");
+      }
+
+      body.dark #skills .skill-item[data-skill="sqlite"] {
+        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/sqlite.svg");
+      }
+
+      body.dark #skills .skill-item[data-skill="linux"] {
         --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/linux.svg");
       }
 
-      body.dark #skills .skill-item:nth-child(7) {
+      body.dark #skills .skill-item[data-skill="docker"] {
         --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/docker.svg");
       }
 
-      body.dark #skills .skill-item:nth-child(8) {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/lucide-static@1.27.0/icons/cloud.svg");
-      }
-
-      body.dark #skills .skill-item:nth-child(9) {
+      body.dark #skills .skill-item[data-skill="git"] {
         --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/git.svg");
       }
 
-      body.dark #skills .skill-item:nth-child(10) {
+      body.dark #skills .skill-item[data-skill="access-control"] {
+        --dark-skill-icon: url("assets/skill-icons/access-control.svg");
+      }
+
+      body.dark #skills .skill-item[data-skill="fastapi"] {
         --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/fastapi.svg");
       }
 
-      body.dark #skills .skill-item:nth-child(11) {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/react.svg");
-      }
-
-      body.dark #skills .skill-item:nth-child(12) {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/nextdotjs.svg");
-      }
-
-      body.dark #skills .skill-item:nth-child(13) {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/lucide-static@1.27.0/icons/shield-check.svg");
-      }
-
-      body.dark #skills .skill-item:nth-child(14) {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/lucide-static@1.27.0/icons/network.svg");
-      }
-
-      body.dark #skills .skill-item:nth-child(15) {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/wireshark.svg");
-      }
-
-      body.dark #skills .skill-item:nth-child(16) {
-        --dark-skill-icon: url("assets/nmap.svg");
-      }
-
-      body.dark #skills .skill-item:nth-child(17) {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/lucide-static@1.27.0/icons/scan-search.svg");
-      }
-
-      body.dark #skills .skill-item:nth-child(18) {
+      body.dark #skills .skill-item[data-skill="governance-risk"] {
         --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/lucide-static@1.27.0/icons/scale.svg");
       }
 
@@ -2293,7 +2342,6 @@
           padding: 1.5rem 0;
         }
 
-        .education-highlights,
         .experience-card ul,
         .publication-card ul {
           padding-left: 1.15rem;
@@ -2418,33 +2466,35 @@
         </div>
         <h1>Zachary Ryan</h1>
         <p class="profile-bio">
-          Cybersecurity Student at RMU | U.S. Navy Veteran
+          Incoming Cybersecurity Master’s Student at Brown | U.S. Navy Veteran
         </p>
         <div class="hero-about-divider" aria-hidden="true"></div>
         <h2 class="hero-about-heading">About Me</h2>
         <div class="hero-about-copy">
           <p class="about-me-para">
-            I’m a cybersecurity student at Robert Morris University, a U.S. Navy
-            veteran, and an Artificial Intelligence Intern at O.F. Mossberg &amp;
-            Sons. My experience spans enterprise security operations, applied AI,
-            and cybersecurity research.
+            Hello, I’m Zachary Ryan, an incoming master’s student in Cybersecurity
+            at Brown University, an Associate AI Security Engineer at O.F.
+            Mossberg &amp; Sons, and a U.S. Navy veteran. My focus is AI security:
+            understanding how AI systems can fail, evaluating their behavior,
+            and building safeguards for their use in real environments.
           </p>
           <p class="about-me-para">
-            My background in the Navy’s Nuclear Reactor Department shaped my
-            approach to technical work: understand the system, troubleshoot
-            carefully, and document decisions clearly. I carry that approach into
-            cybersecurity and AI, where getting an output is only part of the job.
-            Understanding its limitations, testing assumptions, and knowing when
-            to question a result matter just as much.
+            My path connects military service, cybersecurity, and applied AI.
+            In the Navy’s Nuclear Reactor Department, I learned to troubleshoot
+            carefully, follow rigorous procedures, and take responsibility for
+            the systems I supported. I carried those habits into enterprise
+            security operations at Brixmor and then into building and testing AI
+            integrations at Mossberg, where permissions, data accuracy, and
+            reliable system behavior are central to my work.
           </p>
           <p class="about-me-para">
-            Beyond my internships, I build security tools and investigate the
-            systems behind them. My work includes phishing research, a co-authored
-            paper submitted on auditable evidence in AI cybersecurity compliance,
-            and ReactorBench-LM, an ongoing project building and training a
-            Transformer from scratch. I’m especially interested in evaluating
-            security controls, understanding system behavior, and producing
-            evidence that supports sound technical decisions.
+            My research interests include AI-generated threats, model evaluation,
+            and the evidence needed to assess AI security. Through phishing
+            research, work on auditable cybersecurity evidence, and building a
+            Transformer from scratch with ReactorBench-LM, I’m exploring how to
+            measure what AI systems actually do and where their limitations
+            create risk. At Brown, I look forward to deepening that work at the
+            intersection of AI and cybersecurity.
           </p>
         </div>
       </div>
@@ -2454,16 +2504,26 @@
       <!-- EDUCATION -->
       <section id="education" class="section reveal reveal-left">
         <h2>Education</h2>
-        <div class="education-card reveal reveal-scale">
-          <h3>Robert Morris University</h3>
-          <p class="education-degree">B.S. Cybersecurity</p>
-          <p class="education-meta">
-            Aug 2024 – Dec 2026 · Pittsburgh, PA · GPA 3.92/4.0
-          </p>
-          <ul class="education-highlights">
-            <li>Outstanding Cybersecurity Student Award</li>
-            <li>Dean’s List Recipient</li>
-          </ul>
+        <div class="education-cards">
+          <div class="education-card reveal reveal-scale">
+            <h3>Brown University</h3>
+            <p class="education-degree">
+              Master of Science in Cybersecurity (Incoming Student)
+            </p>
+            <p class="education-meta">
+              Jan 2027 – Expected Dec 2028 · Providence, RI
+            </p>
+          </div>
+          <div class="education-card reveal reveal-scale">
+            <h3>Robert Morris University</h3>
+            <p class="education-degree">Bachelor of Science in Cybersecurity</p>
+            <p class="education-meta">
+              Aug 2024 – Dec 2026 · Pittsburgh, PA · GPA 3.92/4.0
+            </p>
+            <p class="education-meta education-honors">
+              Outstanding Cybersecurity Student Award · Dean’s List Recipient
+            </p>
+          </div>
         </div>
       </section>
 
@@ -2472,7 +2532,7 @@
         <h2>Skills</h2>
 
         <div class="skills">
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item reveal reveal-up" data-skill="python">
             <img
               src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
               class="skill-logo"
@@ -2483,40 +2543,62 @@
             <small>Python</small>
           </div>
 
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item reveal reveal-up" data-skill="pytorch">
             <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg"
+              src="assets/skill-icons/pytorch.svg"
               class="skill-logo"
               alt=""
               loading="lazy"
               decoding="async"
             />
-            <small>SQL / SQLite</small>
+            <small>PyTorch</small>
           </div>
 
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item reveal reveal-up" data-skill="nodejs">
             <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg"
+              src="assets/skill-icons/nodejs.svg"
               class="skill-logo"
               alt=""
               loading="lazy"
               decoding="async"
             />
-            <small>Bash</small>
+            <small>Node.js</small>
           </div>
 
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item reveal reveal-up" data-skill="mcp">
             <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/powershell/powershell-original.svg"
+              src="assets/skill-icons/mcp.svg"
               class="skill-logo"
               alt=""
               loading="lazy"
               decoding="async"
             />
-            <small>PowerShell</small>
+            <small>MCP</small>
           </div>
 
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item reveal reveal-up" data-skill="ai-security">
+            <img
+              src="assets/skill-icons/ai-security.svg"
+              class="skill-logo"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <small>AI Security</small>
+          </div>
+
+          <div class="skill-item reveal reveal-up" data-skill="javascript">
+            <img
+              src="assets/skill-icons/javascript.svg"
+              class="skill-logo"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <small>JavaScript</small>
+          </div>
+
+          <div class="skill-item reveal reveal-up" data-skill="typescript">
             <img
               src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
               class="skill-logo"
@@ -2527,7 +2609,62 @@
             <small>TypeScript</small>
           </div>
 
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item reveal reveal-up" data-skill="transformers">
+            <img
+              src="assets/skill-icons/transformers.svg"
+              class="skill-logo"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <small>Transformers</small>
+          </div>
+
+          <div class="skill-item reveal reveal-up" data-skill="model-evaluation">
+            <img
+              src="assets/skill-icons/model-evaluation.svg"
+              class="skill-logo"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <small>Model Evaluation</small>
+          </div>
+
+          <div class="skill-item reveal reveal-up" data-skill="dynamics365">
+            <img
+              src="assets/skill-icons/dynamics365.svg"
+              class="skill-logo"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <small>Dynamics 365</small>
+          </div>
+
+          <div class="skill-item reveal reveal-up" data-skill="azuredevops">
+            <img
+              src="assets/skill-icons/azuredevops.svg"
+              class="skill-logo"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <small>Azure DevOps</small>
+          </div>
+
+          <div class="skill-item reveal reveal-up" data-skill="sqlite">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg"
+              class="skill-logo"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <small>SQL / SQLite</small>
+          </div>
+
+          <div class="skill-item reveal reveal-up" data-skill="linux">
             <img
               src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"
               class="skill-logo"
@@ -2538,7 +2675,7 @@
             <small>Linux</small>
           </div>
 
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item reveal reveal-up" data-skill="docker">
             <img
               src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"
               class="skill-logo"
@@ -2549,18 +2686,7 @@
             <small>Docker</small>
           </div>
 
-          <div class="skill-item reveal reveal-up">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Azure</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item reveal reveal-up" data-skill="git">
             <img
               src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
               class="skill-logo"
@@ -2571,7 +2697,18 @@
             <small>Git / GitHub</small>
           </div>
 
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item reveal reveal-up" data-skill="access-control">
+            <img
+              src="assets/skill-icons/access-control.svg"
+              class="skill-logo"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <small>Access Control</small>
+          </div>
+
+          <div class="skill-item reveal reveal-up" data-skill="fastapi">
             <img
               src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg"
               class="skill-logo"
@@ -2582,84 +2719,7 @@
             <small>FastAPI</small>
           </div>
 
-          <div class="skill-item reveal reveal-up">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>React</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
-              class="skill-logo skill-logo-nextjs"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Next.js</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up">
-            <img
-              src="assets/cyber-security.png"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Security Operations</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up">
-            <img
-              src="assets/computer-networking.png"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>TCP/IP</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up">
-            <img
-              src="assets/wireshark.png"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Wireshark</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up">
-            <img
-              src="assets/nmap.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Nmap</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up">
-            <img
-              src="assets/forensics.png"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Digital Forensics</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item reveal reveal-up" data-skill="governance-risk">
             <img
               src="assets/cyber-crime.png"
               class="skill-logo"
@@ -2741,7 +2801,10 @@
                 <div class="tech-stack-tags">
                   <span class="tech-stack-tag">Python</span>
                   <span class="tech-stack-tag">Java</span>
+                  <span class="tech-stack-tag">JavaScript</span>
                   <span class="tech-stack-tag">TypeScript</span>
+                  <span class="tech-stack-tag">Bash</span>
+                  <span class="tech-stack-tag">PowerShell</span>
                   <span class="tech-stack-tag">HTML</span>
                   <span class="tech-stack-tag">CSS</span>
                   <span class="tech-stack-tag">SQL</span>
@@ -2766,6 +2829,10 @@
                 </h3>
                 <div class="tech-stack-tags">
                   <span class="tech-stack-tag">Microsoft Azure</span>
+                  <span class="tech-stack-tag">Azure DevOps</span>
+                  <span class="tech-stack-tag">Dynamics 365</span>
+                  <span class="tech-stack-tag">Linux</span>
+                  <span class="tech-stack-tag">TCP/IP</span>
                   <span class="tech-stack-tag">Freshservice</span>
                   <span class="tech-stack-tag">Git</span>
                   <span class="tech-stack-tag">GitHub</span>
@@ -2790,12 +2857,41 @@
                   <span>Development stack</span>
                 </h3>
                 <div class="tech-stack-tags">
+                  <span class="tech-stack-tag">Node.js</span>
                   <span class="tech-stack-tag">React</span>
                   <span class="tech-stack-tag">Next.js</span>
                   <span class="tech-stack-tag">FastAPI</span>
                   <span class="tech-stack-tag">Flask</span>
                   <span class="tech-stack-tag">Java Swing</span>
                   <span class="tech-stack-tag">SQLite</span>
+                </div>
+              </section>
+              <section
+                class="tech-stack-category tech-stack-category--wide"
+                aria-labelledby="stack-ai-ml-development"
+              >
+                <h3 id="stack-ai-ml-development">
+                  <svg
+                    class="tech-stack-heading-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                    <path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <span>AI &amp; ML Development</span>
+                </h3>
+                <div class="tech-stack-tags">
+                  <span class="tech-stack-tag">PyTorch</span>
+                  <span class="tech-stack-tag">Transformers</span>
+                  <span class="tech-stack-tag">Model Training</span>
+                  <span class="tech-stack-tag">Model Evaluation</span>
+                  <span class="tech-stack-tag">SentencePiece / BPE</span>
+                  <span class="tech-stack-tag">Safetensors</span>
+                  <span class="tech-stack-tag">MCP</span>
+                  <span class="tech-stack-tag">AI Tool Integration</span>
+                  <span class="tech-stack-tag">Tool Reliability Testing</span>
                 </div>
               </section>
             </div>
@@ -2817,34 +2913,64 @@
             <span class="timeline-marker" aria-hidden="true"></span>
             <article class="experience-card timeline-card">
               <h3>O.F. Mossberg &amp; Sons</h3>
-              <p class="experience-role">Artificial Intelligence Intern</p>
               <p class="experience-meta">Aug 2026 – Present · Remote</p>
-              <ul>
-                <li>
-                  Designed, developed, and packaged a custom Node.js MCP Server
-                  and Claude Cowork plugin, published to the company's Claude
-                  organization, implemented permission-aware SMB access,
-                  encrypted SQLite indexing, background directory mapping,
-                  PDF/Office/OCR processing, and bundled x64/ARM64 runtimes to
-                  eliminate manual document uploads and simplify installation.
-                </li>
-                <li>
-                  Developed a controlled AI-assisted workflow to identify
-                  outstanding payments across multiple email sources and
-                  streamline missed or late payment reviews, cutting manual
-                  follow-up from hours to minutes.
-                </li>
-                <li>
-                  Delivered company-wide AI enablement training for executive
-                  and cross-functional teams, covering secure, responsible
-                  usage patterns and practical best practices to support
-                  Mossberg’s AI initiative.
-                </li>
-                <li>
-                  Automated Concur credit-card and reimbursement reporting,
-                  reducing 5–10 hours of manual work per cycle to minutes.
-                </li>
-              </ul>
+              <div class="company-roles">
+                <div class="company-role">
+                  <h4 class="experience-role">Associate AI Security Engineer</h4>
+                  <p class="experience-meta">Dec 2026 – Present</p>
+                  <ul>
+                    <li>
+                      Built and published a Node.js MCP server and Claude Cowork
+                      plugin enabling document retrieval from internal SMB shares,
+                      with permission-aware access and encrypted indexing,
+                      eliminating manual uploads.
+                    </li>
+                    <li>
+                      Strengthened AI-connected financial and operational tools
+                      through adversarial testing, fault injection, and live UAT
+                      reconciliation; validated journal lookups across 1,000
+                      generated datasets and 4,000 comparisons.
+                    </li>
+                    <li>
+                      Identified error-handling and transport defects in shared MCP
+                      infrastructure, providing reproducible findings that informed
+                      fixes and follow-up engineering work.
+                    </li>
+                    <li>
+                      Reviewed CMMC Level 2 security documentation and developed an
+                      evidence tracker to identify documentation gaps, track control
+                      evidence, and support audit preparation.
+                    </li>
+                  </ul>
+                </div>
+                <div class="company-role">
+                  <h4 class="experience-role">Artificial Intelligence Intern</h4>
+                  <p class="experience-meta">Aug 2026 – Dec 2026</p>
+                  <ul>
+                    <li>
+                      Developed and expanded Dynamics 365 AI tools across finance,
+                      purchasing, supplier performance, production, and warehouse
+                      workflows; reduced tested production and warehouse tool
+                      response times by up to 49%.
+                    </li>
+                    <li>
+                      Automated Concur reporting workflows, reducing each 5–10-hour
+                      manual reporting cycle to an automatic background process.
+                    </li>
+                    <li>
+                      Delivered company-wide AI training for executives and
+                      cross-functional teams on secure, responsible AI use and
+                      practical applications.
+                    </li>
+                    <li>
+                      Partnered with Finance, IT, and external Dynamics 365
+                      developers to translate business requirements into validated
+                      tools and deliver fixes through peer-reviewed Azure DevOps
+                      pull requests.
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </article>
           </li>
 
@@ -3418,7 +3544,7 @@
           </div>
 
           <div class="skill-item reveal reveal-up">
-            <a href="mailto:Zxrst175@mail.rmu.edu">
+            <a href="mailto:Zachary_Ryan@Brown.edu">
               <img src="assets/google.png" class="skill-logo" alt="Email" />
             </a>
             <small>Email</small>
