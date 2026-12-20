@@ -76,6 +76,9 @@
         --card-radius: 1.125rem;
         --skill-tile-size: clamp(3.5rem, 7vw, 4.5rem);
         --skill-tile-padding: clamp(0.65rem, 1.5vw, 0.9rem);
+        --motion-feedback: 160ms cubic-bezier(0.2, 0, 0.38, 0.9);
+        --motion-panel: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+        --motion-lift: -2px;
       }
 
       body {
@@ -141,7 +144,7 @@
         color: var(--accent-text-on);
         border-radius: 4px;
         transform: translateY(-200%);
-        transition: transform 0.2s ease;
+        transition: transform var(--motion-feedback);
       }
 
       .skip-link:focus {
@@ -156,9 +159,6 @@
         color: var(--text-color);
         line-height: 1.6;
         font-size: 18px;
-        transition:
-          background-color 0.25s ease,
-          color 0.25s ease;
       }
 
       h1 {
@@ -174,17 +174,23 @@
         font-family: inherit;
       }
 
-      header,
-      nav,
-      .section,
-      .experience-card,
-      .education-card,
-      footer {
+      :is(body, header, nav, .section, .experience-card, .education-card,
+          .achievement-card, .publication-card, .bibliography-entry, .supporting-skills,
+          .project-pipeline, .project-pipeline-step, footer) {
         transition:
-          background-color 0.25s ease,
-          color 0.25s ease,
-          border-color 0.25s ease,
-          box-shadow 0.25s ease;
+          background-color var(--motion-panel),
+          color var(--motion-panel),
+          border-color var(--motion-panel),
+          box-shadow var(--motion-panel);
+      }
+
+      :is(h1, h2, .profile-bio, .supporting-skill-group h3, .supporting-skill-group p,
+          .education-degree, .education-meta, .experience-date, .experience-card h3,
+          .experience-role, .experience-meta, .publication-venue, .publication-meta,
+          .achievement-card-heading, .bibliography-entry h3, .publication-card h3,
+          .project-preview figcaption, .project-pipeline-step strong, .project-pipeline-step span,
+          .skill-item small) {
+        transition: color var(--motion-panel);
       }
 
       header {
@@ -249,14 +255,11 @@
         font-size: 1.1rem;
         padding: 0.25rem 0.75rem;
         border-radius: 999px;
-        transition:
-          background-color 0.2s ease,
-          transform 0.2s ease;
+        transition: background-color var(--motion-feedback);
       }
 
       nav a:hover {
         background-color: rgba(255, 255, 255, 0.12);
-        transform: translateY(-1px);
       }
 
       .resume-actions {
@@ -317,7 +320,7 @@
         width: 100%;
         height: 100%;
         display: block;
-        transition: 0.25s ease;
+        transition: background-color var(--motion-feedback);
         box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
       }
 
@@ -329,7 +332,7 @@
         height: 20px;
         background: var(--toggle-thumb-bg);
         border-radius: 50%;
-        transition: 0.25s ease;
+        transition: transform var(--motion-feedback);
         box-shadow: 0 2px 4px rgba(15, 23, 42, 0.35);
       }
 
@@ -521,14 +524,9 @@
         text-align: center;
         font-size: 1rem;
         transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease,
-          background-color 0.3s ease;
-      }
-
-      .button:hover {
-        transform: translateY(-2px) scale(1.04);
-        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+          color var(--motion-feedback),
+          background-color var(--motion-feedback),
+          box-shadow var(--motion-feedback);
       }
 
       /* PROJECTS */
@@ -734,6 +732,7 @@
           cursor: pointer;
           font: inherit;
           font-weight: 700;
+          transition: background-color var(--motion-feedback);
         }
 
         body.mobile-nav-enabled .mobile-nav-toggle {
@@ -752,8 +751,8 @@
           border-radius: 999px;
           background: currentColor;
           transition:
-            transform 0.2s ease,
-            opacity 0.2s ease;
+            transform var(--motion-feedback),
+            opacity var(--motion-feedback);
         }
 
         .mobile-nav-toggle[aria-expanded="true"]
@@ -939,7 +938,6 @@
       .skill-logo {
         width: 52px;
         height: 52px;
-        transition: transform 0.3s ease;
       }
 
       #contact .skill-item a {
@@ -968,11 +966,6 @@
         align-items: center;
       }
 
-      #skills .skill-item:hover .skill-logo,
-      #skills .skill-item:focus-within .skill-logo {
-        transform: translateY(-5px) scale(1.12);
-      }
-
       #skills .skill-logo {
         position: relative;
         z-index: 1;
@@ -981,8 +974,9 @@
         height: 52px;
         object-fit: contain;
         box-sizing: border-box;
-        transform-origin: center;
-        transition: transform 0.25s ease;
+        transition:
+          background-color var(--motion-panel),
+          transform var(--motion-feedback);
       }
 
       .skill-item small {
@@ -1087,11 +1081,6 @@
         font-style: italic;
         color: var(--muted-text);
         font-size: 0.9rem;
-      }
-
-      .education-honors {
-        margin-top: 0.5rem;
-        line-height: 1.6;
       }
 
       /* EXPERIENCE */
@@ -1384,30 +1373,49 @@
         margin-top: 3rem;
       }
 
-      /* Scroll-reveal animations */
-      .reveal {
-        opacity: 0;
-        transform: translateY(16px);
+      /* Reveal cards and their text together as they move through the viewport. */
+      @media (prefers-reduced-motion: no-preference) {
+        .scroll-reveal {
+          opacity: var(--reveal-opacity, 1);
+          translate: 0 var(--reveal-offset, 0px);
+        }
+
+        .scroll-reveal:focus-within {
+          opacity: 1;
+          translate: none;
+        }
+
+        :is(.experience-disclosure, .project-accordion)[open] > :not(summary) {
+          animation: reveal-panel var(--motion-panel);
+        }
+
+        @media (max-width: 1100px) {
+          body.mobile-nav-enabled .nav-content.is-open {
+            animation: reveal-menu var(--motion-panel);
+          }
+        }
       }
 
-      .reveal-up {
-        transform: translateY(20px);
+      @keyframes reveal-panel {
+        from {
+          opacity: 0.78;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
-      .reveal-left {
-        transform: translateX(-24px);
-      }
-
-      .reveal-scale {
-        transform: scale(0.96);
-      }
-
-      .reveal.visible {
-        opacity: 1;
-        transform: none;
-        transition:
-          opacity 0.7s ease-out,
-          transform 0.7s ease-out;
+      @keyframes reveal-menu {
+        from {
+          opacity: 0.72;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
       /* Back-to-top button */
@@ -1427,23 +1435,24 @@
         justify-content: center;
         cursor: pointer;
         opacity: 0;
-        transform: translateY(10px) scale(0.9);
+        visibility: hidden;
+        transform: translateY(6px);
         pointer-events: none;
         transition:
-          opacity 0.25s ease,
-          transform 0.25s ease,
-          background-color 0.25s ease;
+          opacity var(--motion-feedback),
+          transform var(--motion-feedback),
+          background-color var(--motion-feedback),
+          color var(--motion-feedback),
+          box-shadow var(--motion-feedback),
+          visibility var(--motion-feedback);
         z-index: 900;
       }
 
       .back-to-top.show {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        visibility: visible;
+        transform: translateY(0);
         pointer-events: auto;
-      }
-
-      .back-to-top:hover {
-        transform: translateY(-2px) scale(1.05);
       }
 
       /* Shared Gothic noir layout */
@@ -1485,6 +1494,7 @@
 
       body .hero-about .profile img {
         width: 100%;
+        height: auto;
         box-shadow: var(--portrait-shadow);
       }
 
@@ -1612,6 +1622,19 @@
         padding: 0.35rem 0.85rem;
         border-radius: 999px;
         background-color: var(--control-bg);
+        transition:
+          background-color var(--motion-feedback),
+          color var(--motion-feedback);
+      }
+
+      body :is(.experience-toggle, .project-accordion summary):hover {
+        background-color: var(--control-hover-bg);
+        color: var(--control-hover-text);
+      }
+
+      body :is(.experience-toggle, .project-accordion summary)::before {
+        transition: transform var(--motion-feedback);
+        flex-shrink: 0;
       }
 
       body .experience-disclosure {
@@ -1660,6 +1683,22 @@
       body #contact .skill-item a {
         border-radius: 1rem;
         background-color: var(--card-bg);
+        transition: background-color var(--motion-feedback);
+      }
+
+      body #contact .skill-item a:hover {
+        background-color: var(--control-hover-bg);
+      }
+
+      body .citation-copy {
+        transition:
+          background-color var(--motion-feedback),
+          color var(--motion-feedback),
+          border-color var(--motion-feedback);
+      }
+
+      body .publication-link {
+        transition: color var(--motion-feedback);
       }
 
       body :is(.button, .citation-copy, .back-to-top) {
@@ -1747,7 +1786,7 @@
         content: "";
         position: absolute;
         pointer-events: none;
-        transition: transform 0.25s ease;
+        transition: transform var(--motion-feedback);
       }
 
       body.dark #skills .skill-item::before {
@@ -1771,9 +1810,12 @@
         opacity: 0;
       }
 
-      body.dark #skills .skill-item:is(:hover, :focus-within)::before,
-      body.dark #skills .skill-item:is(:hover, :focus-within)::after {
-        transform: translateY(-4px);
+      @media (hover: hover) {
+        #skills .skill-item:hover .skill-logo,
+        body.dark #skills .skill-item:hover::before,
+        body.dark #skills .skill-item:hover::after {
+          transform: translateY(var(--motion-lift));
+        }
       }
 
       body.dark #contact .skill-item a {
@@ -1790,10 +1832,6 @@
         background-color: var(--accent-color);
         mask: var(--dark-contact-icon) center / contain no-repeat;
         pointer-events: none;
-      }
-
-      body.dark #contact .skill-item a:hover {
-        background-color: var(--control-hover-bg);
       }
 
       body.dark #skills .skill-item[data-skill="python"] {
@@ -1846,10 +1884,6 @@
         .experience-card ul {
           padding-left: 1.15rem;
         }
-
-        .reveal-left {
-          transform: translateY(16px);
-        }
       }
 
       @media (max-width: 480px) {
@@ -1881,26 +1915,20 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
+        :root {
+          --motion-feedback: 0ms;
+          --motion-panel: 0ms;
+          --motion-lift: 0px;
+        }
+
         html {
           scroll-behavior: auto;
         }
 
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          scroll-behavior: auto !important;
-          transition-duration: 0.01ms !important;
-        }
-
-        .reveal,
-        .reveal-up,
-        .reveal-left,
-        .reveal-scale {
-          opacity: 1;
+        .back-to-top {
           transform: none;
         }
+
       }
     </style>
   </head>
@@ -1961,17 +1989,17 @@
     <header id="about" class="hero-about">
       <div class="hero-about-inner">
         <div class="profile">
-          <img src="assets/final-profile-picture.png" alt="Zachary Ryan" />
+          <img src="assets/final-profile-picture.png" width="800" height="800" alt="Zachary Ryan" />
         </div>
-        <h1>Zachary Ryan</h1>
+        <h1 tabindex="-1">Zachary Ryan</h1>
         <p class="profile-bio">
           <span>Cybersecurity Master's Student @ Brown University</span>
           <span>AI Security Engineer @ Mossberg</span>
           <span>US Navy Veteran</span>
         </p>
         <div class="hero-about-divider" aria-hidden="true"></div>
-        <h2 class="hero-about-heading">About Me</h2>
-        <div class="hero-about-copy">
+        <h2 class="hero-about-heading scroll-reveal">About Me</h2>
+        <div class="hero-about-copy scroll-reveal">
           <p class="about-me-para">
             Hello, I’m Zachary Ryan, an incoming master’s student in Cybersecurity
             at Brown University, an Associate AI Security Engineer at O.F.
@@ -2003,37 +2031,32 @@
 
     <main id="main-content" class="container" tabindex="-1">
       <!-- EDUCATION -->
-      <section id="education" class="section reveal reveal-left">
-        <h2>Education</h2>
+      <section id="education" class="section">
+        <h2 class="scroll-reveal">Education</h2>
         <div class="education-cards">
-          <div class="education-card reveal reveal-scale">
+          <div class="education-card scroll-reveal">
             <h3>Brown University</h3>
-            <p class="education-degree">
-              Master of Science in Cybersecurity (Incoming Student)
-            </p>
+            <p class="education-degree">Master of Science in Cybersecurity</p>
             <p class="education-meta">
               Jan 2027 – Expected Dec 2028 · Providence, RI
             </p>
           </div>
-          <div class="education-card reveal reveal-scale">
+          <div class="education-card scroll-reveal">
             <h3>Robert Morris University</h3>
             <p class="education-degree">Bachelor of Science in Cybersecurity</p>
             <p class="education-meta">
-              Aug 2024 – Dec 2026 · Pittsburgh, PA · GPA 3.92/4.0
-            </p>
-            <p class="education-meta education-honors">
-              Outstanding Cybersecurity Student Award · Dean’s List Recipient
+              Aug 2024 – Dec 2026 · Pittsburgh, PA · GPA 3.94/4.0
             </p>
           </div>
         </div>
       </section>
 
       <!-- SKILLS -->
-      <section id="skills" class="section reveal reveal-scale">
-        <h2>Skills</h2>
+      <section id="skills" class="section">
+        <h2 class="scroll-reveal">Skills</h2>
 
-        <div class="skills">
-          <div class="skill-item reveal reveal-up" data-skill="python">
+        <div class="skills scroll-reveal">
+          <div class="skill-item" data-skill="python">
             <img
               src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
               class="skill-logo"
@@ -2044,7 +2067,7 @@
             <small>Python</small>
           </div>
 
-          <div class="skill-item reveal reveal-up" data-skill="pytorch">
+          <div class="skill-item" data-skill="pytorch">
             <img
               src="assets/skill-icons/pytorch.svg"
               class="skill-logo"
@@ -2055,7 +2078,7 @@
             <small>PyTorch</small>
           </div>
 
-          <div class="skill-item reveal reveal-up" data-skill="mcp">
+          <div class="skill-item" data-skill="mcp">
             <img
               src="assets/skill-icons/mcp.svg"
               class="skill-logo"
@@ -2066,7 +2089,7 @@
             <small>MCP</small>
           </div>
 
-          <div class="skill-item reveal reveal-up" data-skill="nodejs">
+          <div class="skill-item" data-skill="nodejs">
             <img
               src="assets/skill-icons/nodejs.svg"
               class="skill-logo"
@@ -2077,7 +2100,7 @@
             <small>Node.js</small>
           </div>
 
-          <div class="skill-item reveal reveal-up" data-skill="model-evaluation">
+          <div class="skill-item" data-skill="model-evaluation">
             <img
               src="assets/skill-icons/model-evaluation.svg"
               class="skill-logo"
@@ -2088,7 +2111,7 @@
             <small>Model Evaluation</small>
           </div>
 
-          <div class="skill-item reveal reveal-up" data-skill="access-control">
+          <div class="skill-item" data-skill="access-control">
             <img
               src="assets/skill-icons/access-control.svg"
               class="skill-logo"
@@ -2100,7 +2123,7 @@
           </div>
         </div>
 
-        <div class="supporting-skills">
+        <div class="supporting-skills scroll-reveal">
           <div class="supporting-skill-group">
             <h3>Engineering</h3>
             <p>TypeScript · FastAPI · SQLite · Docker · Linux</p>
@@ -2117,11 +2140,11 @@
       </section>
 
       <!-- EXPERIENCE -->
-      <section id="experience" class="section reveal reveal-up">
-        <h2>Experience</h2>
+      <section id="experience" class="section">
+        <h2 class="scroll-reveal">Experience</h2>
 
         <ol class="experience-timeline" aria-label="Career timeline">
-          <li>
+          <li class="scroll-reveal">
             <p class="experience-date">Aug 2026 – Present</p>
             <article class="experience-card">
               <h3>O.F. Mossberg &amp; Sons</h3>
@@ -2203,7 +2226,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li class="scroll-reveal">
             <p class="experience-date">May – Jul 2026</p>
             <article class="experience-card">
               <h3>Brixmor Property Group</h3>
@@ -2240,7 +2263,7 @@
               </details>
             </article>
           </li>
-          <li>
+          <li class="scroll-reveal">
             <p class="experience-date">Jul 2020 – Sep 2023</p>
             <article class="experience-card">
               <h3>United States Navy</h3>
@@ -2279,11 +2302,11 @@
         </ol>
       </section>
       <!-- PUBLICATIONS -->
-      <section id="publications" class="section reveal reveal-up">
-        <h2>Publications</h2>
+      <section id="publications" class="section">
+        <h2 class="scroll-reveal">Publications</h2>
 
         <div class="publication-list bibliography">
-          <article class="bibliography-entry reveal reveal-left" aria-labelledby="auditable-evidence-title">
+          <article class="bibliography-entry scroll-reveal" aria-labelledby="auditable-evidence-title">
             <h3 id="auditable-evidence-title">
               Auditable Evidence in AI Cybersecurity Compliance: A Cross-Framework Analysis
             </h3>
@@ -2291,7 +2314,7 @@
             <p class="publication-meta"><cite>Computers &amp; Security</cite> · Submitted June 2026</p>
           </article>
 
-          <article class="bibliography-entry reveal reveal-left" aria-labelledby="phishing-evasion-title">
+          <article class="bibliography-entry scroll-reveal" aria-labelledby="phishing-evasion-title">
             <h3 id="phishing-evasion-title">
               Evaluating AI vs Human Phishing Evasion Across Emulated Email Security Filters and SpamAssassin
             </h3>
@@ -2313,11 +2336,11 @@
         </div>
       </section>
       <!-- PROJECTS -->
-      <section id="projects" class="section reveal reveal-left">
-        <h2>Projects</h2>
+      <section id="projects" class="section">
+        <h2 class="scroll-reveal">Projects</h2>
 
         <div class="publication-list">
-          <article class="publication-card reveal reveal-left" aria-labelledby="querybudget-title">
+          <article class="publication-card scroll-reveal" aria-labelledby="querybudget-title">
             <h3 id="querybudget-title">QueryBudget - Secure AI Analytics with Differential Privacy</h3>
             <p class="publication-venue">AI security &amp; data privacy</p>
             <p class="project-summary">
@@ -2364,7 +2387,7 @@
             </div>
           </article>
 
-          <article class="publication-card reveal reveal-left" aria-labelledby="reactorbench-title">
+          <article class="publication-card scroll-reveal" aria-labelledby="reactorbench-title">
             <h3 id="reactorbench-title">ReactorBench-LM</h3>
             <p class="publication-venue">Language model training &amp; evaluation</p>
             <p class="project-summary">
@@ -2415,7 +2438,7 @@
             </div>
           </article>
 
-          <article class="publication-card reveal reveal-left" aria-labelledby="threatsequence-title">
+          <article class="publication-card scroll-reveal" aria-labelledby="threatsequence-title">
             <h3 id="threatsequence-title">ThreatSequence</h3>
             <p class="publication-venue">Security operations prototype</p>
             <p class="project-summary">
@@ -2458,10 +2481,10 @@
       </section>
 
       <!-- ACHIEVEMENTS -->
-      <section id="achievements" class="section reveal reveal-scale">
-        <h2>Achievements &amp; Activities</h2>
+      <section id="achievements" class="section">
+        <h2 class="scroll-reveal">Achievements &amp; Activities</h2>
         <div class="achievement-grid">
-          <article class="achievement-card">
+          <article class="achievement-card scroll-reveal">
             <div class="achievement-card-heading">
               <span
                 class="achievement-card-icon achievement-card-icon-award"
@@ -2476,7 +2499,7 @@
             </ul>
           </article>
 
-          <article class="achievement-card">
+          <article class="achievement-card scroll-reveal">
             <div class="achievement-card-heading">
               <span
                 class="achievement-card-icon achievement-card-icon-activity"
@@ -2494,11 +2517,11 @@
       </section>
 
       <!-- CONTACT -->
-      <section id="contact" class="section reveal reveal-up">
-        <h2>Contact Me</h2>
+      <section id="contact" class="section">
+        <h2 class="scroll-reveal">Contact Me</h2>
 
-        <div class="skills">
-          <div class="skill-item reveal reveal-up">
+        <div class="skills scroll-reveal">
+          <div class="skill-item">
             <a
               href="https://www.linkedin.com/in/zachary-ryan01/"
               target="_blank"
@@ -2513,7 +2536,7 @@
             <small>LinkedIn</small>
           </div>
 
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item">
             <a
               href="https://github.com/Zachary200114"
               target="_blank"
@@ -2524,7 +2547,7 @@
             <small>GitHub</small>
           </div>
 
-          <div class="skill-item reveal reveal-up">
+          <div class="skill-item">
             <a href="mailto:Zachary_Ryan@Brown.edu">
               <img src="assets/google.png" class="skill-logo" alt="Email" />
             </a>
@@ -2551,9 +2574,6 @@
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const toggle = document.getElementById("theme-toggle");
-        const reducedMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
 
         function apply(theme) {
           if (theme === "dark") {
@@ -2631,42 +2651,78 @@
 
         setMobileNav(false);
 
-        /* Scroll reveal */
-        const revealEls = document.querySelectorAll(".reveal");
+        /* Progress is based on viewport position, with reads batched before writes. */
+        const revealPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
+        if (revealPreference.matches) {
+          const reveals = new Map();
+          document.querySelectorAll(".scroll-reveal").forEach((element) => {
+            if (element.getBoundingClientRect().top >= window.innerHeight) {
+              reveals.set(element, 0);
+            }
+          });
 
-        if (reducedMotion) {
-          revealEls.forEach((el) => el.classList.add("visible"));
-        } else {
-          const observer = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add("visible");
-                  observer.unobserve(entry.target);
-                }
-              });
-            },
-            { threshold: 0.15 },
-          );
+          let revealFrame = null;
+          function updateReveals() {
+            revealFrame = null;
+            const viewportHeight = window.innerHeight;
+            const revealDistance = viewportHeight * (window.innerWidth <= 768 ? 0.42 : 0.5);
+            const travel = window.innerWidth <= 768 ? 20 : 28;
+            const reducedMotion = !revealPreference.matches;
+            const updates = [];
 
-          revealEls.forEach((el) => observer.observe(el));
+            for (const [element, offset] of reveals) {
+              if (reducedMotion || element.matches(":focus-within")) {
+                updates.push([element, 1]);
+                continue;
+              }
+
+              // Remove our previous visual offset to measure the element's stable position.
+              const top = element.getBoundingClientRect().top - offset;
+              const progress = Math.min(1, Math.max(0, (viewportHeight - top) / revealDistance));
+              updates.push([element, progress]);
+            }
+
+            for (const [element, progress] of updates) {
+              if (progress === 1) {
+                element.style.removeProperty("--reveal-opacity");
+                element.style.removeProperty("--reveal-offset");
+                reveals.delete(element);
+                continue;
+              }
+
+              const eased = progress * progress * (3 - 2 * progress);
+              const offset = travel * (1 - eased);
+              if (reveals.get(element) === offset) continue;
+              element.style.setProperty("--reveal-opacity", 0.22 + 0.78 * eased);
+              element.style.setProperty("--reveal-offset", offset + "px");
+              reveals.set(element, offset);
+            }
+          }
+
+          function queueRevealUpdate() {
+            if (revealFrame === null && reveals.size) {
+              revealFrame = window.requestAnimationFrame(updateReveals);
+            }
+          }
+
+          window.addEventListener("scroll", queueRevealUpdate, { passive: true });
+          window.addEventListener("resize", queueRevealUpdate);
+          document.addEventListener("focusin", queueRevealUpdate);
+          revealPreference.addEventListener("change", queueRevealUpdate);
+          updateReveals();
         }
 
         /* Back-to-top */
         const backToTop = document.getElementById("back-to-top");
-        window.addEventListener("scroll", () => {
-          if (window.scrollY > 400) {
-            backToTop.classList.add("show");
-          } else {
-            backToTop.classList.remove("show");
-          }
-        });
+        const updateBackToTop = () => {
+          backToTop.classList.toggle("show", window.scrollY > 400);
+        };
+        window.addEventListener("scroll", updateBackToTop, { passive: true });
+        updateBackToTop();
 
         backToTop.addEventListener("click", () => {
-          window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? "auto" : "smooth",
-          });
+          document.querySelector(".hero-about h1").focus({ preventScroll: true });
+          window.scrollTo({ top: 0 });
         });
 
         /* Citation controls use fixed text only and keep feedback scoped to the active button. */
