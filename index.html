@@ -56,6 +56,7 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap"
       rel="stylesheet"
     />
+
     <script
       data-goatcounter="https://zacharyryan.goatcounter.com/count"
       async
@@ -171,7 +172,6 @@
       .section,
       .experience-card,
       .education-card,
-      .project-box,
       footer {
         transition:
           background-color 0.25s ease,
@@ -548,356 +548,157 @@
       }
 
       /* PROJECTS */
-      .projects-section-heading {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      .project-summary {
+        margin: 0;
+        max-width: 68ch;
+      }
+
+      .project-accordion {
+        margin-top: 0.85rem;
+      }
+
+      .project-accordion summary {
+        display: flex;
         align-items: center;
-        gap: 1.25rem;
-      }
-
-      .projects-section-heading h2 {
-        grid-column: 2;
-      }
-
-      .projects-section-heading .projects-progress-toggle {
-        grid-column: 3;
-        justify-self: start;
-        min-width: 0;
-        white-space: nowrap;
-      }
-
-      .projects-progress-toggle:focus-visible {
-        outline: 2px solid var(--accent-color);
-        outline-offset: 4px;
-      }
-
-      .projects-progress-panel {
-        display: grid;
-        grid-template-rows: 0fr;
-        margin-bottom: 0;
-        opacity: 0;
-        visibility: hidden;
-        transition:
-          grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-          margin-bottom 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.25s ease,
-          visibility 0s 0.38s;
-      }
-
-      .projects-progress-panel.is-open {
-        grid-template-rows: 1fr;
-        margin-bottom: 1rem;
-        opacity: 1;
-        visibility: visible;
-        transition-delay: 0s;
-      }
-
-      .projects-progress-inner {
-        min-height: 0;
-        overflow: hidden;
-      }
-
-      .projects-progress-card {
-        padding: 1.5rem;
-        border: 1px solid var(--card-border);
-        background: var(--card-bg);
-        text-align: left;
-      }
-
-      .projects-progress-card-header {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 1rem;
-      }
-
-      .projects-progress-card h3 {
-        margin: 0 0 0.45rem;
-        color: var(--accent-color);
-        font-size: 1.25rem;
-      }
-
-      .projects-progress-subtitle {
-        margin: 0 0 1.25rem;
-        color: var(--muted-text);
-        font-size: 0.9rem;
-      }
-
-      .projects-progress-copy {
-        display: grid;
-        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-        gap: 1.75rem;
-      }
-
-      .projects-progress-copy p {
-        margin: 0 0 0.85rem;
-      }
-      .projects-progress-copy h4 {
-        margin: 0 0 0.6rem;
-        color: var(--accent-color);
-        font-size: 1rem;
-      }
-      .projects-progress-copy ul {
-        margin: 0;
-        padding-left: 1.2rem;
-      }
-
-      .projects-progress-note {
-        margin: 1rem 0 0;
-        color: var(--muted-text);
-        font-size: 0.85rem;
-      }
-
-      .projects-progress-card-header .project-actions {
-        margin: 0;
-      }
-
-      @media (max-width: 768px) {
-        .projects-section-heading {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 0.5rem 1rem;
-          margin-bottom: 1.5rem;
-        }
-        .projects-section-heading h2 {
-          margin-bottom: 0;
-        }
-        .projects-section-heading .projects-progress-toggle {
-          margin-top: 1.5rem;
-        }
-        .projects-progress-card {
-          padding: 1rem;
-        }
-        .projects-progress-card-header {
-          flex-wrap: wrap;
-        }
-        .projects-progress-copy {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 0.75rem;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .projects-progress-panel {
-          transition: none;
-        }
-      }
-
-      .projects {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        align-items: stretch;
-        column-gap: 1rem;
-        row-gap: 0;
-      }
-
-      .project-box {
-        min-width: 0;
-        box-sizing: border-box;
-        min-height: 305px;
-        margin: 0 0 1rem;
-        padding: 1rem;
-        background-color: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 0;
-        display: grid;
-        grid-row: span 4;
-        grid-template-rows: subgrid;
-        text-align: left;
-        font-size: 0.95rem;
-      }
-
-      .project-box:nth-last-child(-n + 3) {
-        margin-bottom: 0;
-      }
-
-      .project-box h3 {
-        margin-top: 0;
-        margin-bottom: 0.4rem;
-        font-size: 1.1rem;
-        color: var(--accent-color);
-      }
-
-      .project-box p {
-        margin-top: 0.2rem;
-        margin-bottom: 0.8rem;
-      }
-
-      .project-heading {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
         gap: 0.6rem;
-      }
-
-      .featured-badge {
-        flex: 0 0 auto;
-        padding: 0.15rem 0.5rem;
-        border: 1px solid var(--accent-color);
-        border-radius: 999px;
-        color: var(--accent-color);
-        font-size: 0.75rem;
-        font-weight: 700;
-        line-height: 1.2;
-      }
-
-      .project-details {
-        align-self: start;
-        margin: 0 0 0.9rem;
-      }
-
-      .project-details summary {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
+        width: fit-content;
+        min-height: 44px;
+        padding: 0.25rem 0.2rem;
         box-sizing: border-box;
-        gap: 0.75rem;
-        padding: 0.65rem 0.8rem;
-        border: 1px solid var(--card-border);
-        border-radius: 999px;
-        background-color: color-mix(
-          in srgb,
-          var(--accent-color) 6%,
-          var(--card-bg)
-        );
-        cursor: pointer;
         color: var(--accent-color);
         font-weight: 700;
+        cursor: pointer;
         list-style: none;
       }
 
-      .project-details summary::-webkit-details-marker {
+      .project-accordion summary::-webkit-details-marker {
         display: none;
       }
 
-      .project-details summary::after {
-        content: "+";
-        display: inline-block;
-        flex: 0 0 auto;
-        font-size: 1.3rem;
-        font-weight: 400;
-        line-height: 1;
-        transform-origin: center;
-        transition: transform 0.25s ease;
+      .project-accordion summary::before {
+        content: "";
+        width: 0.45rem;
+        height: 0.45rem;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(-45deg);
       }
 
-      .project-details summary:hover {
-        border-color: var(--accent-color);
-        background-color: color-mix(
-          in srgb,
-          var(--accent-color) 11%,
-          var(--card-bg)
-        );
-      }
-
-      .project-details[open] summary {
-        border-color: var(--accent-color);
-      }
-
-      .project-details[open] summary::after {
+      .project-accordion[open] summary::before {
         transform: rotate(45deg);
       }
 
-      .project-details.is-expanding > :not(summary) {
-        animation: project-details-content-in 0.38s
-          cubic-bezier(0.22, 1, 0.36, 1) both;
+      .project-accordion summary:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
       }
 
-      .project-details.is-closing > :not(summary) {
-        animation: project-details-content-out 0.28s ease both;
+      .project-accordion[open] .project-show,
+      .project-accordion:not([open]) .project-hide {
+        display: none;
       }
 
-      @keyframes project-details-content-in {
-        from {
-          opacity: 0;
-          transform: translateY(-0.35rem);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      .project-body {
+        border-top: 1px solid var(--card-border);
+        padding-top: 1rem;
+        margin-top: 0.35rem;
       }
 
-      @keyframes project-details-content-out {
-        from {
-          opacity: 1;
-          transform: translateY(0);
-        }
-        to {
-          opacity: 0;
-          transform: translateY(-0.25rem);
-        }
-      }
-
-      .project-details ul {
-        margin: 0.75rem 0;
-        padding-left: 1.2rem;
-      }
-
-      .project-tech-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.35rem;
-        margin: 0.8rem 0 0;
-      }
-
-      .project-tech-tags span {
-        padding: 0.18rem 0.5rem;
-        border: 1px solid var(--card-border);
-        border-radius: 999px;
-        color: var(--muted-text);
-        font-size: 0.8rem;
-        line-height: 1.35;
+      .project-body > p {
+        max-width: 68ch;
+        margin: 0 0 0.75rem;
       }
 
       .project-preview {
         margin: 1rem 0 0;
       }
 
-      .project-preview a {
-        display: block;
-        border-radius: 5px;
-        overflow: hidden;
-      }
-
       .project-preview img {
         display: block;
         width: 100%;
         height: auto;
+        box-sizing: border-box;
         border: 1px solid var(--card-border);
         border-radius: 5px;
       }
 
       .project-preview figcaption {
-        margin-top: 0.4rem;
+        margin-top: 0.55rem;
         color: var(--muted-text);
-        font-size: 0.85rem;
+        font-size: 0.84rem;
       }
 
-      .project-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 0.6rem;
-        margin-top: 0;
+      .project-pipeline {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.2rem;
+        padding: 1rem;
+        border: 1px solid var(--card-border);
+        background: color-mix(in srgb, var(--accent-color) 7%, var(--card-bg));
       }
 
-      .project-actions .button {
-        margin-top: 0;
+      .project-pipeline-step {
+        position: relative;
+        display: grid;
+        gap: 0.25rem;
+        padding: 0.8rem;
+        border: 1px solid var(--card-border);
+        background: var(--card-bg);
+        min-width: 0;
+        overflow-wrap: anywhere;
       }
 
-      .project-actions .button + .button {
-        background-color: transparent;
+      .project-pipeline-step strong {
         color: var(--accent-color);
-        border: 1px solid var(--accent-color);
+        font-size: 0.9rem;
       }
 
-      .project-actions .button + .button:hover {
-        background-color: var(--accent-color);
-        color: var(--accent-text-on);
+      .project-pipeline-step span {
+        color: var(--muted-text);
+        font-size: 0.79rem;
+      }
+
+      .project-pipeline-step + .project-pipeline-step::before {
+        content: "";
+        position: absolute;
+        top: calc(50% - 3px);
+        left: -0.82rem;
+        width: 5px;
+        height: 5px;
+        border-right: 1px solid var(--accent-color);
+        border-top: 1px solid var(--accent-color);
+        transform: rotate(45deg);
+      }
+
+      .project-links {
+        margin-top: 1rem;
+        padding-top: 0.65rem;
+        justify-content: flex-end;
+        gap: 0.3rem 1.25rem;
+      }
+
+      .project-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-underline-offset: 0.2em;
+      }
+
+      @media (max-width: 768px) {
+        .project-pipeline {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0.85rem;
+        }
+
+        .project-pipeline-step + .project-pipeline-step::before {
+          top: -0.6rem;
+          left: calc(50% - 3px);
+          transform: rotate(135deg);
+        }
+
+        .project-links {
+          justify-content: flex-start;
+        }
       }
 
       @media (max-width: 1390px) {
@@ -927,20 +728,6 @@
         .toggle-wrapper {
           flex: 0 0 auto;
           margin-left: 0.25rem;
-        }
-      }
-
-      @media (max-width: 1024px) {
-        .projects {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .project-box:nth-last-child(-n + 3) {
-          margin-bottom: 1rem;
-        }
-
-        .project-box:nth-last-child(-n + 2) {
-          margin-bottom: 0;
         }
       }
 
@@ -1092,34 +879,11 @@
         }
 
         .button,
-        .project-details summary,
         .citation-copy {
           min-height: 44px;
           box-sizing: border-box;
         }
 
-        .citation-details summary {
-          min-height: 44px;
-          box-sizing: border-box;
-          padding: 0.5rem 0;
-        }
-
-        .project-box {
-          min-height: 0;
-        }
-
-        .projects {
-          grid-template-columns: minmax(0, 1fr);
-        }
-
-        .project-box:nth-last-child(-n + 3),
-        .project-box:nth-last-child(-n + 2) {
-          margin-bottom: 1rem;
-        }
-
-        .project-box:last-child {
-          margin-bottom: 0;
-        }
       }
 
       @media (max-width: 480px) {
@@ -1156,18 +920,6 @@
           font-size: 2rem;
         }
 
-        .project-actions {
-          align-items: stretch;
-        }
-
-        .project-actions .button {
-          display: flex;
-          flex: 1 1 100%;
-          min-height: 44px;
-          align-items: center;
-          justify-content: center;
-          box-sizing: border-box;
-        }
       }
 
       /* SKILLS */
@@ -1762,17 +1514,36 @@
         font-size: 0.95rem;
       }
 
-      .publication-card ul {
-        margin-top: 1rem;
-        padding-left: 1.2rem;
-        line-height: 1.8;
+      .bibliography {
+        gap: 0;
       }
 
-      /* Consistent breathing room between accomplishment bullets site-wide. */
+      .bibliography-entry {
+        padding: 1.25rem 0;
+        border-block-start: 1px solid var(--card-border);
+      }
+
+      .bibliography-entry:last-child {
+        border-block-end: 1px solid var(--card-border);
+      }
+
+      .bibliography-entry h3 {
+        margin: 0 0 0.45rem;
+        font-size: clamp(1.05rem, 2.3vw, 1.25rem);
+        color: var(--text-color);
+        line-height: 1.45;
+      }
+
+      .bibliography-authors {
+        margin: 0 0 0.2rem;
+        font-size: 0.95rem;
+      }
+
+      .bibliography-entry .publication-meta {
+        font-style: normal;
+      }
+
       .experience-card ul > li + li,
-      .publication-card ul > li + li,
-      .projects-progress-copy ul > li + li,
-      .project-details ul > li + li,
       .achievement-list > li + li {
         margin-top: 1.2rem;
       }
@@ -1801,33 +1572,20 @@
       }
 
       .citation-actions {
-        position: relative;
-        min-height: 3.75rem;
-        margin-top: 1.25rem;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.45rem 1rem;
+        margin-top: 0.65rem;
       }
 
-      .citation-details summary {
-        cursor: pointer;
-        color: var(--accent-color);
-        font-weight: 700;
-        padding-right: 11rem;
-      }
-
-      .citation-text {
-        margin: 0.85rem 0 0;
-        color: var(--muted-text);
-        font-size: 0.95rem;
-      }
-
-      .citation-publication-card .publication-footer {
-        margin-top: 0.85rem;
-        padding-top: 0.75rem;
+      .citation-actions .publication-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
       }
 
       .citation-copy {
-        position: absolute;
-        top: 0;
-        right: 0;
         cursor: pointer;
         padding: 0.55rem 0.85rem;
         border: 1px solid var(--accent-color);
@@ -1837,16 +1595,6 @@
         font: inherit;
         font-size: 0.9rem;
         font-weight: 700;
-      }
-
-      @media (max-width: 560px) {
-        .citation-details summary {
-          padding-right: 0;
-        }
-        .citation-copy {
-          position: static;
-          margin-top: 0.75rem;
-        }
       }
 
       .citation-copy:hover {
@@ -1983,52 +1731,18 @@
         box-shadow: none;
       }
 
-      body.dark .citation-copy,
-      body.dark .project-actions .button + .button {
+      body.dark .citation-copy {
         border-color: var(--accent-color);
         background: transparent;
         color: var(--accent-color);
         box-shadow: none;
       }
 
-      body.dark .citation-copy:hover,
-      body.dark .project-actions .button + .button:hover {
+      body.dark .citation-copy:hover {
         border-color: var(--accent-color);
         background: var(--accent-color);
         color: var(--accent-text-on);
         box-shadow: none;
-      }
-
-      body.dark .project-details summary {
-        border-color: var(--accent-color);
-        background-color: var(--card-bg);
-        color: var(--accent-color);
-      }
-
-      body.dark .project-details summary:hover,
-      body.dark .project-details[open] summary {
-        border-color: var(--accent-color);
-        background-color: color-mix(
-          in srgb,
-          var(--accent-color) 10%,
-          var(--card-bg)
-        );
-      }
-
-      body.dark .featured-badge {
-        border-color: var(--accent-color);
-        background-color: color-mix(
-          in srgb,
-          var(--accent-color) 14%,
-          var(--card-bg)
-        );
-        color: var(--accent-color);
-      }
-
-      body.dark .project-tech-tags span {
-        border-color: var(--card-border);
-        background-color: var(--bg-color);
-        color: var(--muted-text);
       }
 
       body.dark .back-to-top:hover {
@@ -2269,54 +1983,6 @@
         box-shadow: 0 10px 22px rgba(28, 46, 35, 0.16);
       }
 
-      body:not(.dark) .project-actions .button + .button:hover {
-        border-color: var(--moss-accent);
-        background-color: var(--moss-accent);
-        color: var(--pine-ink);
-      }
-
-      body:not(.dark) .featured-badge {
-        border-color: var(--moss-accent);
-        background-color: color-mix(
-          in srgb,
-          var(--moss-accent) 34%,
-          var(--paper-white)
-        );
-        color: var(--pine-ink);
-      }
-
-      body:not(.dark) .project-details summary {
-        border-color: var(--sage);
-        background-color: color-mix(
-          in srgb,
-          var(--sage) 18%,
-          var(--paper-white)
-        );
-      }
-
-      body:not(.dark) .project-details summary:hover {
-        border-color: var(--moss-accent);
-        background-color: color-mix(
-          in srgb,
-          var(--moss-accent) 28%,
-          var(--paper-white)
-        );
-        color: var(--pine-ink);
-      }
-
-      body:not(.dark) .project-details[open] summary {
-        border-color: var(--forest-green);
-      }
-
-      body:not(.dark) .project-tech-tags span {
-        border-color: var(--sage);
-        background-color: color-mix(
-          in srgb,
-          var(--sage) 13%,
-          var(--paper-white)
-        );
-      }
-
       body:not(.dark) .experience-timeline::before {
         background: color-mix(in srgb, var(--sage) 76%, transparent);
       }
@@ -2342,8 +2008,7 @@
           padding: 1.5rem 0;
         }
 
-        .experience-card ul,
-        .publication-card ul {
+        .experience-card ul {
           padding-left: 1.15rem;
         }
 
@@ -3050,427 +2715,176 @@
       <section id="publications" class="section reveal reveal-up">
         <h2>Publications</h2>
 
-        <div class="publication-list">
-          <div class="publication-card reveal reveal-left">
-            <h3>
-              Auditable Evidence in AI Cybersecurity Compliance: A
-              Cross-Framework Analysis
+        <div class="publication-list bibliography">
+          <article class="bibliography-entry reveal reveal-left" aria-labelledby="auditable-evidence-title">
+            <h3 id="auditable-evidence-title">
+              Auditable Evidence in AI Cybersecurity Compliance: A Cross-Framework Analysis
             </h3>
-            <p class="publication-venue">Computers &amp; Security</p>
-            <p class="publication-meta">Submitted June 2026</p>
+            <p class="bibliography-authors"><strong>Zachary Ryan</strong>, Sushma Mishra</p>
+            <p class="publication-meta"><cite>Computers &amp; Security</cite> · Submitted June 2026</p>
+          </article>
 
-            <ul>
-              <li>
-                Conducted a cross-framework analysis of NIST AI RMF, ISO/IEC
-                42001, the EU AI Act, CSA AICM, AWS, and Google Cloud AI
-                security guidance.
-              </li>
-              <li>
-                Evaluated how governance, regulatory, and vendor frameworks
-                define, require, or imply auditable cybersecurity evidence.
-              </li>
-              <li>
-                Identified gaps between AI cybersecurity requirements and the
-                evidence needed to support assurance, compliance, and
-                independent audits.
-              </li>
-            </ul>
-
-            <div class="publication-footer">
-              <span>Submitted</span>
-              <span>Authors: Zachary Ryan, Sushma Mishra</span>
-            </div>
-          </div>
-
-          <div
-            class="publication-card citation-publication-card reveal reveal-left"
-          >
-            <h3>
-              Evaluating AI vs Human Phishing Evasion Across Emulated Email
-              Security Filters and SpamAssassin
+          <article class="bibliography-entry reveal reveal-left" aria-labelledby="phishing-evasion-title">
+            <h3 id="phishing-evasion-title">
+              Evaluating AI vs Human Phishing Evasion Across Emulated Email Security Filters and SpamAssassin
             </h3>
-            <p class="publication-venue">NEDSI Annual Conference Proceedings</p>
-            <p class="publication-meta">
-              Presented Apr 9, 2026 · NEDSI Annual Conference Proceedings
-            </p>
-
-            <ul>
-              <li>
-                Developed a Python-based framework to emulate Gmail, Outlook,
-                Yahoo, and SpamAssassin email security filtering behavior for
-                phishing evaluation.
-              </li>
-              <li>
-                Built and analyzed a 1,260-email dataset comparing AI-generated
-                and human-written phishing campaigns using statistical testing.
-              </li>
-              <li>
-                Presented findings demonstrating that AI-generated phishing
-                emails bypassed selected emulated email security filters more
-                frequently than human-authored emails.
-              </li>
-            </ul>
-
+            <p class="bibliography-authors"><strong>Zachary Ryan</strong>, Sushma Mishra</p>
+            <p class="publication-meta"><cite>NEDSI Annual Conference Proceedings</cite> · 2026 · pp. 189–202</p>
             <div class="citation-actions">
-              <details class="citation-details">
-                <summary>View citation</summary>
-                <p class="citation-text">
-                  Ryan, Z., &amp; Mishra, S. (2026). Evaluating AI vs. human
-                  phishing evasion across emulated email security filters and
-                  SpamAssassin. NEDSI Annual Conference Proceedings (pp.
-                  189–202).
-                </p>
-              </details>
-              <button
-                class="citation-copy"
-                type="button"
-                data-citation-key="nedsi"
-              >
-                Copy citation
-              </button>
-            </div>
-
-            <div class="publication-footer">
-              <span>PDF pp. 189–202</span>
-              <span>Authors: Zachary Ryan, Sushma Mishra</span>
               <a
                 href="https://nedsi.decisionsciences.org/wp-content/uploads/sites/5/2026/06/NEDSI-2026-Proceedings.pdf"
                 class="publication-link"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Read Publication ↗</a
+                >Read Paper ↗</a
               >
+              <button class="citation-copy" type="button" data-citation-key="nedsi">
+                Copy citation
+              </button>
             </div>
-          </div>
+          </article>
         </div>
       </section>
       <!-- PROJECTS -->
       <section id="projects" class="section reveal reveal-left">
-        <div class="projects-section-heading">
-          <h2>Projects</h2>
-          <button
-            id="projects-progress-toggle"
-            class="tech-stack-toggle projects-progress-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="projects-progress-panel"
-          >
-            <span>In Progress</span>
-            <span class="tech-stack-toggle-icon" aria-hidden="true">+</span>
-          </button>
-        </div>
-        <div
-          id="projects-progress-panel"
-          class="projects-progress-panel"
-          role="region"
-          aria-labelledby="projects-progress-title"
-          aria-hidden="true"
-          inert
-        >
-          <div class="projects-progress-inner">
-            <article class="projects-progress-card">
-              <div class="projects-progress-card-header">
-                <h3 id="projects-progress-title">ReactorBench-LM</h3>
-                <div class="project-actions">
-                  <a
-                    href="https://github.com/Zachary200114/reactorbench-lm"
-                    class="button"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >View Code</a
-                  >
-                </div>
-              </div>
-              <p class="projects-progress-subtitle">
-                Transformer from scratch &middot; Research in progress
-              </p>
-              <div class="projects-progress-copy">
-                <div>
-                  <p>
-                    I&rsquo;m building a small decoder-only Transformer from
-                    random weights to study how it learns from event narratives
-                    in Aster Station, a fictional synthetic environment.
-                  </p>
-                  <p>
-                    The project covers data generation, a project-trained
-                    tokenizer, model training, and evaluation&mdash;without
-                    pretrained weights or hosted LLMs.
-                  </p>
-                </div>
-                <div>
-                  <h4>What I&rsquo;m working on</h4>
-                  <ul>
-                    <li>
-                      Improving structured predictions and generalization.
-                    </li>
-                    <li>
-                      Testing balanced sampling and task-weighted training.
-                    </li>
-                    <li>
-                      Preserving failed experiments and reproducible results.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div class="project-tech-tags" aria-label="Technologies used">
-                <span>Python</span><span>PyTorch</span
-                ><span>SentencePiece</span> <span>Pydantic</span
-                ><span>Safetensors</span>
-              </div>
-              <p class="projects-progress-note">
-                Model-quality checks are still in progress; this is not a
-                deployment-ready model. All training scenarios are fictional,
-                with no real plant records or Navy material.
-              </p>
-            </article>
-          </div>
-        </div>
+        <h2>Projects</h2>
 
-        <div class="projects">
-          <article class="project-box reveal reveal-scale">
-            <div class="project-heading">
-              <h3>ThreatSequence</h3>
-              <span class="featured-badge">Featured</span>
-            </div>
-            <p>
-              Interactive SOC prototype that turns simulated telemetry into
-              MITRE ATT&amp;CK–mapped incident timelines and analyst workflows.
+        <div class="publication-list">
+          <article class="publication-card reveal reveal-left" aria-labelledby="querybudget-title">
+            <h3 id="querybudget-title">QueryBudget</h3>
+            <p class="publication-venue">AI security &amp; data privacy</p>
+            <p class="project-summary">
+              Ask questions about synthetic workforce data in plain English,
+              then review the proposed calculation and its privacy cost before
+              releasing an answer.
             </p>
-            <details class="project-details">
-              <summary><span>Project details</span></summary>
-              <ul>
-                <li>
-                  Sequences simulated telemetry into a behavioral incident
-                  narrative.
-                </li>
-                <li>
-                  Maps behavior to MITRE ATT&amp;CK to support an analyst
-                  workflow.
-                </li>
-              </ul>
-              <div class="project-tech-tags" aria-label="Technologies used">
-                <span>Next.js</span><span>React</span><span>TypeScript</span
-                ><span>Tailwind</span>
+            <details class="project-accordion">
+              <summary>
+                <span class="project-show">View project</span>
+                <span class="project-hide">Hide project</span>
+              </summary>
+              <div class="project-body">
+                <p>
+                  A local Qwen3 model proposes a query plan. Python checks its
+                  meaning and the analyst’s permissions before SQLite and OpenDP
+                  produce an estimate. A ledger records the privacy budget spent
+                  on each approved release.
+                </p>
+                <p>
+                  In a replay of <strong>504 synthetic questions</strong>, the
+                  verifier stopped 89 incorrect previews while retaining all 126
+                  correct previews.
+                </p>
+                <figure class="project-preview">
+                  <img
+                    src="assets/project-screenshots/querybudget.png"
+                    width="1380"
+                    height="926"
+                    loading="lazy"
+                    decoding="async"
+                    alt="QueryBudget dashboard showing estimated salaries by department, the remaining privacy budget, and a query receipt"
+                  />
+                  <figcaption>
+                    The dashboard shows department estimates, the remaining privacy
+                    budget, and how a previous headcount was reused.
+                  </figcaption>
+                </figure>
               </div>
             </details>
-            <div class="project-actions">
-              <a
-                href="https://github.com/Zachary200114/ThreatSequence"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Code</a
-              >
-              <a
-                href="https://threat-sequence.vercel.app"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live Demo</a
-              >
+            <div class="publication-footer project-links">
+              <a class="publication-link" href="https://github.com/Zachary200114/QueryBudget" target="_blank" rel="noopener noreferrer">View Code ↗</a>
+              <a class="publication-link" href="https://github.com/Zachary200114/QueryBudget/blob/main/V2.md" target="_blank" rel="noopener noreferrer">Benchmark Results ↗</a>
             </div>
           </article>
 
-          <article class="project-box reveal reveal-scale">
-            <div class="project-heading">
-              <h3>AI Network Anomaly Lab</h3>
-              <span class="featured-badge">Featured</span>
-            </div>
-            <p>
-              Simulated traffic and ML anomaly detection with FastAPI, Docker
-              generators, React, and SQLite.
+          <article class="publication-card reveal reveal-left" aria-labelledby="reactorbench-title">
+            <h3 id="reactorbench-title">ReactorBench-LM</h3>
+            <p class="publication-venue">Language model training &amp; evaluation</p>
+            <p class="project-summary">
+              A from-scratch PyTorch Transformer that tests whether a small model
+              can learn patterns in fictional event sequences and generalize to
+              new scenarios.
             </p>
-            <details class="project-details">
-              <summary><span>Project details</span></summary>
-              <ul>
-                <li>
-                  Uses Isolation Forest scoring against simulated network flows.
-                </li>
-                <li>
-                  Displays anomaly activity through a dashboard visualization.
-                </li>
-              </ul>
-              <div class="project-tech-tags" aria-label="Technologies used">
-                <span>FastAPI</span><span>React</span><span>SQLite</span
-                ><span>Docker</span>
+            <details class="project-accordion">
+              <summary>
+                <span class="project-show">View project</span>
+                <span class="project-hide">Hide project</span>
+              </summary>
+              <div class="project-body">
+                <p>
+                  I built the synthetic data generator, trained a tokenizer, and
+                  trained a <strong>15.2M-parameter Transformer</strong> from random
+                  weights. I then compared the model against simpler baselines on
+                  held-out tasks and documented where it fell short.
+                </p>
+                <figure class="project-preview">
+                  <div class="project-pipeline" role="group" aria-label="ReactorBench-LM training and evaluation stages">
+                    <div class="project-pipeline-step">
+                      <strong>Generate</strong>
+                      <span>Fictional event sequences</span>
+                    </div>
+                    <div class="project-pipeline-step">
+                      <strong>Tokenize</strong>
+                      <span>2,048-token SentencePiece BPE</span>
+                    </div>
+                    <div class="project-pipeline-step">
+                      <strong>Train</strong>
+                      <span>Decoder-only PyTorch model</span>
+                    </div>
+                    <div class="project-pipeline-step">
+                      <strong>Evaluate</strong>
+                      <span>Baselines and held-out tasks</span>
+                    </div>
+                  </div>
+                  <figcaption>
+                    From synthetic data generation through held-out evaluation.
+                  </figcaption>
+                </figure>
               </div>
             </details>
-            <div class="project-actions">
-              <a
-                href="https://github.com/Zachary200114/ai-network-anomaly-lab"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Code</a
-              >
-              <a
-                href="https://ai-network-anomaly-lab.vercel.app/"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live Demo</a
-              >
+            <div class="publication-footer project-links">
+              <a class="publication-link" href="https://github.com/Zachary200114/reactorbench-lm" target="_blank" rel="noopener noreferrer">View Code ↗</a>
+              <a class="publication-link" href="https://github.com/Zachary200114/reactorbench-lm#current-evidence" target="_blank" rel="noopener noreferrer">Research Notes ↗</a>
             </div>
           </article>
 
-          <article class="project-box reveal reveal-scale">
-            <div class="project-heading">
-              <h3>AI-Powered Phishing Email Detector</h3>
-              <span class="featured-badge">Featured</span>
-            </div>
-            <p>
-              Phishing analysis with heuristic and header checks, safe
-              rewriting, and scan history.
+          <article class="publication-card reveal reveal-left" aria-labelledby="threatsequence-title">
+            <h3 id="threatsequence-title">ThreatSequence</h3>
+            <p class="publication-venue">Security operations prototype</p>
+            <p class="project-summary">
+              Walk through a simulated security incident, from the first alert
+              to an analyst’s review of the evidence and response options.
             </p>
-            <details class="project-details">
-              <summary><span>Project details</span></summary>
-              <ul>
-                <li>
-                  Combines heuristic and header analysis for phishing review.
-                </li>
-                <li>
-                  Provides a safe rewrite/diff workflow with SQLite history.
-                </li>
-              </ul>
-              <div class="project-tech-tags" aria-label="Technologies used">
-                <span>FastAPI</span><span>React</span><span>SQLite</span>
+            <details class="project-accordion">
+              <summary>
+                <span class="project-show">View project</span>
+                <span class="project-hide">Hide project</span>
+              </summary>
+              <div class="project-body">
+                <p>
+                  The Next.js dashboard groups related alerts into a timeline and
+                  maps behavior to MITRE ATT&amp;CK. The analysis view brings the
+                  simulated assessment, supporting signals, and response guidance
+                  together for review.
+                </p>
+                <figure class="project-preview">
+                  <img
+                    src="assets/project-screenshots/threatsequence.webp"
+                    width="1400"
+                    height="732"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ThreatSequence incident analysis interface showing supporting signals and a simulated risk assessment"
+                  />
+                  <figcaption>
+                    The analysis view for a simulated incident.
+                  </figcaption>
+                </figure>
               </div>
             </details>
-            <div class="project-actions">
-              <a
-                href="https://github.com/Zachary200114/ai-phishing-detector"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Code</a
-              >
-              <a
-                href="https://ai-phishing-detector-omega.vercel.app/"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live Demo</a
-              >
-            </div>
-          </article>
-
-          <article class="project-box reveal reveal-scale">
-            <h3>Port Scanner</h3>
-            <p>
-              Concurrent Flask/Python TCP scanner with a web UI, timeouts, and
-              authorized-use safeguards.
-            </p>
-            <details class="project-details">
-              <summary><span>Project details</span></summary>
-              <ul>
-                <li>
-                  Performs concurrent TCP scanning with ThreadPoolExecutor.
-                </li>
-                <li>
-                  Includes a Flask web UI and time limiting; use only with
-                  authorization.
-                </li>
-              </ul>
-              <div class="project-tech-tags" aria-label="Technologies used">
-                <span>Python</span><span>Flask</span><span>Sockets</span
-                ><span>ThreadPoolExecutor</span>
-              </div>
-            </details>
-            <div class="project-actions">
-              <a
-                href="https://github.com/Zachary200114/Ports"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Code</a
-              >
-              <a
-                href="https://port-scanner-cyan.vercel.app/"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live Demo</a
-              >
-            </div>
-          </article>
-
-          <article class="project-box reveal reveal-scale">
-            <h3>Password Cracker</h3>
-            <p>
-              Java Swing tool for SHA-256 comparison, educational brute force,
-              and SecureRandom password generation.
-            </p>
-            <details class="project-details">
-              <summary><span>Project details</span></summary>
-              <ul>
-                <li>
-                  Educational local tool for SHA-256 comparison and recursive
-                  brute force.
-                </li>
-                <li>
-                  Includes SecureRandom password generation in a Java Swing
-                  interface.
-                </li>
-              </ul>
-              <div class="project-tech-tags" aria-label="Technologies used">
-                <span>Java</span><span>Swing</span><span>SHA-256</span
-                ><span>SecureRandom</span>
-              </div>
-            </details>
-            <div class="project-actions">
-              <a
-                href="https://github.com/Zachary200114/PasswordCracker"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Code</a
-              >
-              <a
-                href="https://password-cracker-alpha.vercel.app/"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live Demo</a
-              >
-            </div>
-          </article>
-
-          <article class="project-box reveal reveal-scale">
-            <h3>Docker Network Segmentation &amp; Attack Lab</h3>
-            <p>
-              Multi-tier Docker networks with host firewalls, attacker testing,
-              and connectivity validation.
-            </p>
-            <details class="project-details">
-              <summary><span>Project details</span></summary>
-              <ul>
-                <li>
-                  Separates public, private, and management Docker networks.
-                </li>
-                <li>
-                  Uses iptables and policy-as-code connectivity validation.
-                </li>
-              </ul>
-              <div class="project-tech-tags" aria-label="Technologies used">
-                <span>Docker</span><span>iptables</span><span>Flask</span
-                ><span>PostgreSQL</span>
-              </div>
-            </details>
-            <div class="project-actions">
-              <a
-                href="https://github.com/Zachary200114/container-network-seg-lab"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Code</a
-              >
-              <a
-                href="https://network-segmentation-lab.vercel.app/"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live Demo</a
-              >
+            <div class="publication-footer project-links">
+              <a class="publication-link" href="https://github.com/Zachary200114/ThreatSequence" target="_blank" rel="noopener noreferrer">View Code ↗</a>
+              <a class="publication-link" href="https://threat-sequence.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
             </div>
           </article>
         </div>
@@ -3687,234 +3101,6 @@
             behavior: reducedMotion ? "auto" : "smooth",
           });
         });
-
-        /* Smooth project-detail panels while retaining native details semantics. */
-        const projectDetailsStates = new WeakMap();
-
-        function getProjectDetailsState(details) {
-          if (!projectDetailsStates.has(details)) {
-            projectDetailsStates.set(details, {
-              animation: null,
-              targetOpen: details.open,
-            });
-          }
-          return projectDetailsStates.get(details);
-        }
-
-        function finishProjectDetails(details, shouldOpen, animation = null) {
-          const state = getProjectDetailsState(details);
-          if (animation && state.animation !== animation) return;
-
-          details.open = shouldOpen;
-          details.classList.remove("is-expanding", "is-closing");
-          details.style.height = "";
-          details.style.overflow = "";
-          state.animation = null;
-          state.targetOpen = shouldOpen;
-        }
-
-        function setProjectDetails(details, shouldOpen) {
-          const summary = details.querySelector("summary");
-          if (!summary) return;
-
-          const state = getProjectDetailsState(details);
-          state.targetOpen = shouldOpen;
-
-          if (!state.animation && details.open === shouldOpen) {
-            return;
-          }
-
-          const currentHeight = details.offsetHeight;
-          if (state.animation) {
-            const previousAnimation = state.animation;
-            details.style.height = `${currentHeight}px`;
-            state.animation = null;
-            previousAnimation.cancel();
-          }
-
-          details.classList.remove("is-expanding", "is-closing");
-
-          if (reducedMotion || typeof details.animate !== "function") {
-            finishProjectDetails(details, shouldOpen);
-            return;
-          }
-
-          if (shouldOpen) {
-            details.open = true;
-            details.classList.add("is-expanding");
-          } else if (details.open) {
-            details.classList.add("is-closing");
-          } else {
-            finishProjectDetails(details, false);
-            return;
-          }
-
-          details.style.height = `${currentHeight}px`;
-          details.style.overflow = "hidden";
-
-          const targetHeight = shouldOpen
-            ? details.scrollHeight
-            : summary.offsetHeight;
-          const animation = details.animate(
-            {
-              height: [`${currentHeight}px`, `${targetHeight}px`],
-            },
-            {
-              duration: shouldOpen ? 380 : 300,
-              easing: shouldOpen ? "cubic-bezier(0.22, 1, 0.36, 1)" : "ease",
-            },
-          );
-
-          state.animation = animation;
-          animation.onfinish = () => {
-            finishProjectDetails(details, shouldOpen, animation);
-          };
-          animation.oncancel = () => {
-            if (state.animation === animation) state.animation = null;
-          };
-        }
-
-        function getProjectRowDetails(projectGrid, projectCard) {
-          const projectCards = Array.from(
-            projectGrid.querySelectorAll(":scope > .project-box"),
-          );
-          const cardIndex = projectCards.indexOf(projectCard);
-          if (cardIndex < 0) return [];
-
-          const columns = window.matchMedia("(max-width: 768px)").matches
-            ? 1
-            : window.matchMedia("(max-width: 1024px)").matches
-              ? 2
-              : 3;
-          const rowStart = Math.floor(cardIndex / columns) * columns;
-
-          return projectCards
-            .slice(rowStart, rowStart + columns)
-            .map((card) => card.querySelector(".project-details"))
-            .filter(Boolean);
-        }
-
-        /* Keep matching bullets aligned even when neighboring text wraps. */
-        function alignProjectRowBullets(rowDetails) {
-          const lists = rowDetails.map((details) =>
-            Array.from(details.querySelectorAll(":scope > ul > li")),
-          );
-          lists.flat().forEach((item) => {
-            item.style.minHeight = "";
-          });
-          if (rowDetails.length < 2) return;
-
-          const openStates = rowDetails.map((details) => details.open);
-          rowDetails.forEach((details) => {
-            details.open = true;
-          });
-
-          const heights = Array.from(
-            { length: Math.max(0, ...lists.map((list) => list.length)) },
-            (_, index) =>
-              Math.max(...lists.map((list) => list[index]?.offsetHeight || 0)),
-          );
-          lists.forEach((list) => {
-            list.forEach((item, index) => {
-              item.style.minHeight = `${heights[index]}px`;
-            });
-          });
-          rowDetails.forEach((details, index) => {
-            details.open = openStates[index];
-          });
-        }
-
-        function alignProjectBullets() {
-          document.querySelectorAll(".projects").forEach((grid) => {
-            const aligned = new Set();
-            grid.querySelectorAll(":scope > .project-box").forEach((card) => {
-              const details = card.querySelector(".project-details");
-              if (!details || aligned.has(details)) return;
-              const rowDetails = getProjectRowDetails(grid, card);
-              alignProjectRowBullets(rowDetails);
-              rowDetails.forEach((item) => aligned.add(item));
-            });
-          });
-        }
-
-        let projectAlignmentFrame = null;
-        window.addEventListener("resize", () => {
-          window.cancelAnimationFrame(projectAlignmentFrame);
-          projectAlignmentFrame = window.requestAnimationFrame(
-            alignProjectBullets,
-          );
-        });
-        if (document.fonts) document.fonts.ready.then(alignProjectBullets);
-
-        document.querySelectorAll(".project-details").forEach((details) => {
-          const summary = details.querySelector("summary");
-          if (!summary) return;
-
-          getProjectDetailsState(details);
-          summary.addEventListener("click", function (event) {
-            event.preventDefault();
-
-            const state = getProjectDetailsState(details);
-            const shouldOpen = !state.targetOpen;
-            const projectCard = details.closest(".project-box");
-            const projectGrid = projectCard && projectCard.parentElement;
-
-            if (projectGrid && projectCard) {
-              const rowDetails = getProjectRowDetails(projectGrid, projectCard);
-
-              if (shouldOpen) {
-                projectGrid
-                  .querySelectorAll(".project-details")
-                  .forEach((sibling) => {
-                    if (!rowDetails.includes(sibling)) {
-                      setProjectDetails(sibling, false);
-                    }
-                  });
-
-                alignProjectRowBullets(rowDetails);
-                rowDetails.forEach((rowDetail) => {
-                  setProjectDetails(rowDetail, true);
-                });
-                return;
-              }
-
-              rowDetails.forEach((rowDetail) => {
-                setProjectDetails(rowDetail, false);
-              });
-              return;
-            }
-
-            setProjectDetails(details, shouldOpen);
-          });
-        });
-
-        /* Independent, full-width overview for work in progress. */
-        const progressToggle = document.getElementById(
-          "projects-progress-toggle",
-        );
-        const progressPanel = document.getElementById(
-          "projects-progress-panel",
-        );
-
-        if (progressToggle && progressPanel) {
-          progressToggle.addEventListener("click", () => {
-            const open =
-              progressToggle.getAttribute("aria-expanded") !== "true";
-            progressToggle.setAttribute("aria-expanded", String(open));
-            progressPanel.setAttribute("aria-hidden", String(!open));
-            progressPanel.toggleAttribute("inert", !open);
-            progressPanel.classList.toggle("is-open", open);
-          });
-          progressPanel.addEventListener("keydown", (event) => {
-            if (
-              event.key === "Escape" &&
-              progressToggle.getAttribute("aria-expanded") === "true"
-            ) {
-              progressToggle.click();
-              progressToggle.focus();
-            }
-          });
-        }
 
         /* Optional tech-stack panel below Skills. */
         const techStackToggle = document.getElementById("tech-stack-toggle");
