@@ -1280,201 +1280,166 @@
       }
 
       /* EXPERIENCE */
-      .experience-intro {
-        text-align: center;
-        margin-top: 0.5rem;
-        color: var(--muted-text);
-        font-size: 0.98rem;
+      .experience-disclosure {
+        margin-top: 0.15rem;
       }
 
-      .experience-timeline {
-        position: relative;
-        display: grid;
-        gap: 1.75rem;
-        max-width: 1000px;
-        margin: 1.5rem auto 0;
-        padding: 0;
+      .experience-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.25rem 0.3rem;
+        min-height: 44px;
+        border: 0;
+        background: transparent;
+        color: var(--accent-color);
+        font: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
         list-style: none;
       }
 
-      .experience-timeline::before {
-        content: "";
-        position: absolute;
-        top: 1.8rem;
-        bottom: 1.8rem;
-        left: calc(190px + 1.1rem + 13px);
-        width: 2px;
-        background: color-mix(in srgb, var(--accent-color) 42%, transparent);
+      .experience-toggle::-webkit-details-marker {
+        display: none;
       }
 
-      .timeline-item {
-        position: relative;
+      .experience-toggle:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      .experience-toggle::before {
+        content: "";
+        width: 0.42rem;
+        height: 0.42rem;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(-45deg);
+      }
+
+      .experience-disclosure[open] .experience-toggle::before {
+        transform: rotate(45deg);
+      }
+
+      .experience-disclosure[open] .experience-expand,
+      .experience-disclosure:not([open]) .experience-collapse {
+        display: none;
+      }
+
+      .experience-timeline {
         display: grid;
-        grid-template-columns: 190px 28px minmax(0, 1fr);
-        column-gap: 1.1rem;
-        align-items: start;
+        gap: 1rem;
+        max-width: 875px;
+        margin: 1.5rem auto 0;
+        padding: 0 0 0 1.25rem;
+        list-style: none;
+        border-inline-start: 1px solid var(--card-border);
+      }
+
+      .experience-timeline > li {
+        position: relative;
         min-width: 0;
       }
 
-      .timeline-date {
-        grid-column: 1;
-        margin: 0;
-        padding-top: 1.3rem;
-        color: var(--accent-color);
-        font-size: 0.9rem;
-        font-weight: 700;
-        line-height: 1.35;
-        text-align: right;
-        white-space: nowrap;
-      }
-
-      .timeline-date time,
-      .timeline-date > span {
-        display: inline;
-      }
-
-      .timeline-marker {
-        grid-column: 2;
-        grid-row: 1;
-        width: 16px;
-        height: 16px;
+      .experience-timeline > li::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: calc(-1.25rem - 5px);
+        top: 0.38rem;
+        width: 9px;
+        height: 9px;
         box-sizing: border-box;
-        margin-top: 1.45rem;
-        justify-self: center;
-        border: 3px solid var(--accent-color);
+        border: 1px solid var(--accent-color);
         border-radius: 50%;
         background: var(--section-bg);
-        box-shadow: 0 0 0 4px
-          color-mix(in srgb, var(--section-bg) 84%, transparent);
-        z-index: 1;
+      }
+
+      .experience-timeline > li:first-child::before {
+        background: var(--accent-color);
+      }
+
+      .experience-date {
+        margin: 0 0 0.35rem;
+        color: var(--muted-text);
+        font-size: 0.85rem;
+        font-weight: 600;
       }
 
       .experience-card {
+        min-width: 0;
         background-color: var(--card-bg);
         border: 1px solid var(--card-border);
-        border-radius: 0;
-        padding: 1.5rem 2rem;
+        padding: clamp(0.85rem, 2.25vw, 1.3rem);
+        overflow-wrap: anywhere;
       }
 
-      .timeline-card {
-        grid-column: 3;
-        min-width: 0;
-      }
-
-      .timeline-card h3 {
-        margin: 0;
+      .experience-card h3 {
+        margin: 0 0 0.25rem;
         color: var(--text-color);
+        font-size: clamp(1rem, 2.3vw, 1.25rem);
+        line-height: 1.35;
+      }
+
+      .experience-role-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0 0.85rem;
       }
 
       .experience-role {
-        margin: 0.25rem 0;
-        font-weight: 500;
+        margin: 0;
+        font-weight: 650;
         color: var(--accent-color);
-        font-size: 1rem;
+        font-size: 0.94rem;
       }
 
       .experience-meta {
         margin: 0;
-        font-style: italic;
         color: var(--muted-text);
-        font-size: 0.9rem;
+        font-size: 0.83rem;
+        line-height: 1.45;
+      }
+
+      .experience-summary {
+        margin: 0.4rem 0 0;
+        font-size: 0.91rem;
+        line-height: 1.55;
       }
 
       .experience-card ul {
-        margin-top: 0.75rem;
+        margin: 0.55rem 0 0;
         padding-left: 1.2rem;
         list-style-type: disc;
-        line-height: 1.8;
+        font-size: 0.94rem;
+        line-height: 1.65;
       }
 
-      .company-roles {
-        margin-top: 1.5rem;
+      #experience .experience-card ul > li + li {
+        margin-top: 0.5rem;
       }
 
       .company-role {
-        position: relative;
-        padding-left: 1.25rem;
-        border-left: 2px solid var(--card-border);
-      }
-
-      .company-role::before {
-        content: "";
-        position: absolute;
-        top: 0.4rem;
-        left: -5px;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent-color);
+        margin-top: 0.7rem;
       }
 
       .company-role + .company-role {
-        margin-top: 2rem;
-      }
-
-      .company-role + .company-role::after {
-        content: "";
-        position: absolute;
-        top: -1rem;
-        left: 1.25rem;
-        right: 0;
+        padding-top: 0.7rem;
         border-top: 1px solid var(--card-border);
-        pointer-events: none;
       }
 
-      .company-role .experience-role {
-        margin-top: 0;
-        font-weight: 600;
-      }
-
-      .company-role ul {
-        margin-bottom: 0;
-      }
-
-      @media (max-width: 850px) {
+      @media (max-width: 480px) {
         .experience-timeline {
-          gap: 1.35rem;
+          padding-inline-start: 0.95rem;
         }
 
-        .experience-timeline::before {
-          top: 1rem;
-          bottom: 1rem;
-          left: 13px;
-        }
-
-        .timeline-item {
-          grid-template-columns: 28px minmax(0, 1fr);
-          column-gap: 0.85rem;
-        }
-
-        .timeline-date {
-          grid-column: 2;
-          grid-row: 1;
-          display: flex;
-          gap: 0.3rem;
-          padding: 0;
-          font-size: 0.84rem;
-          text-align: left;
-        }
-
-        .timeline-date time,
-        .timeline-date > span {
-          display: inline;
-        }
-
-        .timeline-marker {
-          grid-column: 1;
-          grid-row: 1 / span 2;
-          align-self: start;
-          margin-top: 0.2rem;
-        }
-
-        .timeline-card {
-          grid-column: 2;
-          grid-row: 2;
-          padding: 1.25rem;
+        .experience-timeline > li::before {
+          inset-inline-start: calc(-0.95rem - 5px);
         }
       }
+
       /* PUBLICATIONS */
       .publication-list {
         display: flex;
@@ -1983,10 +1948,6 @@
         box-shadow: 0 10px 22px rgba(28, 46, 35, 0.16);
       }
 
-      body:not(.dark) .experience-timeline::before {
-        background: color-mix(in srgb, var(--sage) 76%, transparent);
-      }
-
       body:not(.dark) .publication-link:hover {
         text-decoration-color: var(--moss-accent);
         text-decoration-thickness: 2px;
@@ -2019,8 +1980,7 @@
 
       @media (max-width: 480px) {
         .education-card,
-        .publication-card,
-        .timeline-card {
+        .publication-card {
           padding: 1rem;
         }
 
@@ -2569,20 +2529,23 @@
         <h2>Experience</h2>
 
         <ol class="experience-timeline" aria-label="Career timeline">
-          <li class="timeline-item reveal reveal-left">
-            <p class="timeline-date" aria-label="August 2026 to present">
-              <time datetime="2026-08">Aug 2026</time>
-              <span aria-hidden="true">–</span>
-              <span>Present</span>
-            </p>
-            <span class="timeline-marker" aria-hidden="true"></span>
-            <article class="experience-card timeline-card">
+          <li>
+            <p class="experience-date">Aug 2026 – Present</p>
+            <article class="experience-card">
               <h3>O.F. Mossberg &amp; Sons</h3>
-              <p class="experience-meta">Aug 2026 – Present · Remote</p>
-              <div class="company-roles">
-                <div class="company-role">
+              <p class="experience-meta">Remote</p>
+              <div class="company-role">
+                <div class="experience-role-line">
                   <h4 class="experience-role">Associate AI Security Engineer</h4>
                   <p class="experience-meta">Dec 2026 – Present</p>
+                </div>
+                <p class="experience-summary">I build and test internal AI tools at Mossberg, focusing on secure access to company data and reliable results.</p>
+                <details class="experience-disclosure">
+                  <summary class="experience-toggle">
+                    <span class="experience-expand">Expand experience</span>
+                    <span class="experience-collapse">Collapse experience</span>
+                    <span class="sr-only"> for Associate AI Security Engineer at Mossberg</span>
+                  </summary>
                   <ul>
                     <li>
                       Built and published a Node.js MCP server and Claude Cowork
@@ -2607,10 +2570,20 @@
                       evidence, and support audit preparation.
                     </li>
                   </ul>
-                </div>
-                <div class="company-role">
+                </details>
+              </div>
+              <div class="company-role">
+                <div class="experience-role-line">
                   <h4 class="experience-role">Artificial Intelligence Intern</h4>
-                  <p class="experience-meta">Aug 2026 – Dec 2026</p>
+                  <p class="experience-meta">Aug – Dec 2026</p>
+                </div>
+                <p class="experience-summary">I worked with finance and operations teams to automate reporting and bring AI into their everyday workflows.</p>
+                <details class="experience-disclosure">
+                  <summary class="experience-toggle">
+                    <span class="experience-expand">Expand experience</span>
+                    <span class="experience-collapse">Collapse experience</span>
+                    <span class="sr-only"> for Artificial Intelligence Intern at Mossberg</span>
+                  </summary>
                   <ul>
                     <li>
                       Developed and expanded Dynamics 365 AI tools across finance,
@@ -2634,79 +2607,81 @@
                       pull requests.
                     </li>
                   </ul>
-                </div>
+                </details>
               </div>
             </article>
           </li>
-
-          <li class="timeline-item reveal reveal-left">
-            <p class="timeline-date" aria-label="May 2026 to July 2026">
-              <time datetime="2026-05">May 2026</time>
-              <span aria-hidden="true">–</span>
-              <time datetime="2026-07">Jul 2026</time>
-            </p>
-            <span class="timeline-marker" aria-hidden="true"></span>
-            <article class="experience-card timeline-card">
+          <li>
+            <p class="experience-date">May – Jul 2026</p>
+            <article class="experience-card">
               <h3>Brixmor Property Group</h3>
-              <p class="experience-role">Cybersecurity Intern</p>
-              <p class="experience-meta">
-                May 2026 – Jul 2026 · Philadelphia, PA · Hybrid
-              </p>
-              <ul>
-                <li>
-                  Triaged security tickets across a 500+ user enterprise using
-                  enterprise security tools.
-                </li>
-                <li>
-                  Supported Rapid7 vulnerability management on 25+ high-risk
-                  assets, documenting CVEs and remediation.
-                </li>
-                <li>
-                  Assessed 100+ domains in Cisco Umbrella and made block/allow
-                  recommendations.
-                </li>
-                <li>
-                  Assisted in an AI policy alignment initiative using the NIST
-                  AI RMF to assess policy coverage, identify gaps, and plan
-                  remediation.
-                </li>
-              </ul>
+              <div class="experience-role-line">
+                <p class="experience-role">Cybersecurity Intern</p>
+                <p class="experience-meta">Philadelphia, PA · Hybrid</p>
+              </div>
+              <p class="experience-summary">I supported enterprise security operations at Brixmor, working across incident triage, vulnerability management, and AI policy.</p>
+              <details class="experience-disclosure">
+                <summary class="experience-toggle">
+                  <span class="experience-expand">Expand experience</span>
+                  <span class="experience-collapse">Collapse experience</span>
+                  <span class="sr-only"> for Cybersecurity Intern at Brixmor</span>
+                </summary>
+                <ul>
+                  <li>
+                    Triaged security tickets across a 500+ user enterprise using
+                    enterprise security tools.
+                  </li>
+                  <li>
+                    Supported Rapid7 vulnerability management on 25+ high-risk
+                    assets, documenting CVEs and remediation.
+                  </li>
+                  <li>
+                    Assessed 100+ domains in Cisco Umbrella and made block/allow
+                    recommendations.
+                  </li>
+                  <li>
+                    Assisted in an AI policy alignment initiative using the NIST
+                    AI RMF to assess policy coverage, identify gaps, and plan
+                    remediation.
+                  </li>
+                </ul>
+              </details>
             </article>
           </li>
-
-          <li class="timeline-item reveal reveal-left">
-            <p class="timeline-date" aria-label="July 2020 to September 2023">
-              <time datetime="2020-07">Jul 2020</time>
-              <span aria-hidden="true">–</span>
-              <time datetime="2023-09">Sep 2023</time>
-            </p>
-            <span class="timeline-marker" aria-hidden="true"></span>
-            <article class="experience-card timeline-card">
+          <li>
+            <p class="experience-date">Jul 2020 – Sep 2023</p>
+            <article class="experience-card">
               <h3>United States Navy</h3>
-              <p class="experience-role">
-                Machinist's Mate, Nuclear Reactor Department
-              </p>
-              <p class="experience-meta">
-                Jul 2020 – Sep 2023 · Norfolk, VA · On-site
-              </p>
-              <ul>
-                <li>
-                  Monitored reactor support systems, logs, gauges, alarms, and
-                  indicators.
-                </li>
-                <li>
-                  Diagnosed mechanical and reactor-system abnormalities using
-                  manuals, schematics, and procedures.
-                </li>
-                <li>
-                  Trained junior sailors on watchstanding, system knowledge, and
-                  qualifications.
-                </li>
-                <li>
-                  Responded to system alarms and abnormal conditions under
-                  strict safety, documentation, and operational requirements.
-                </li>
-              </ul>
+              <div class="experience-role-line">
+                <p class="experience-role">Machinist’s Mate, Nuclear Reactor Department</p>
+                <p class="experience-meta">Norfolk, VA · On-site</p>
+              </div>
+              <p class="experience-summary">I helped keep reactor support systems running safely through watchstanding, troubleshooting, and training junior sailors.</p>
+              <details class="experience-disclosure">
+                <summary class="experience-toggle">
+                  <span class="experience-expand">Expand experience</span>
+                  <span class="experience-collapse">Collapse experience</span>
+                  <span class="sr-only"> for Machinist’s Mate in the United States Navy</span>
+                </summary>
+                <ul>
+                  <li>
+                    Monitored reactor support systems, logs, gauges, alarms, and
+                    indicators.
+                  </li>
+                  <li>
+                    Diagnosed mechanical and reactor-system abnormalities using
+                    manuals, schematics, and procedures.
+                  </li>
+                  <li>
+                    Trained junior sailors on watchstanding, system knowledge, and
+                    qualifications.
+                  </li>
+                  <li>
+                    Responded to system alarms and abnormal conditions under
+                    strict safety, documentation, and operational requirements.
+                  </li>
+                </ul>
+              </details>
             </article>
           </li>
         </ol>
@@ -2751,7 +2726,7 @@
 
         <div class="publication-list">
           <article class="publication-card reveal reveal-left" aria-labelledby="querybudget-title">
-            <h3 id="querybudget-title">QueryBudget</h3>
+            <h3 id="querybudget-title">QueryBudget - Secure AI Analytics with Differential Privacy</h3>
             <p class="publication-venue">AI security &amp; data privacy</p>
             <p class="project-summary">
               Ask questions about synthetic workforce data in plain English,
