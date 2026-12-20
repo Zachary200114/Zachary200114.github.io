@@ -57,6 +57,7 @@
       rel="stylesheet"
     />
 
+
     <script
       data-goatcounter="https://zacharyryan.goatcounter.com/count"
       async
@@ -65,59 +66,65 @@
 
     <style>
       :root {
-        --pine-ink: #1c2e23;
-        --forest-green: #35594a;
-        --sage: #8fa888;
-        --moss-accent: #a9c46c;
-        --warm-cream: #f3e7d3;
-        --paper-white: #faf7f2;
-        --floral-white: #fffaf0;
-        --charcoal-ink: #2b2a25;
-        --bg-color: var(--paper-white);
-        --text-color: var(--charcoal-ink);
-        --accent-color: var(--forest-green);
-        --accent-text-on: var(--paper-white);
-        --header-bg: var(--warm-cream);
-        --section-bg: var(--paper-white);
-        --card-bg: var(--paper-white);
-        --card-border: color-mix(in srgb, var(--sage) 58%, var(--paper-white));
-        --nav-bg: var(--pine-ink);
-        --nav-text: var(--paper-white);
-        --footer-bg: var(--pine-ink);
-        --footer-text: var(--warm-cream);
-        --muted-text: color-mix(
-          in srgb,
-          var(--charcoal-ink) 72%,
-          var(--paper-white)
-        );
-        --toggle-track-bg: color-mix(
-          in srgb,
-          var(--sage) 62%,
-          var(--paper-white)
-        );
-        --toggle-thumb-bg: var(--paper-white);
-        --toggle-active-bg: var(--forest-green);
-        --shadow-soft: 0 8px 24px rgba(28, 46, 35, 0.09);
+        --noir-black: #000000;
+        --noir-gray: #d1d0d0;
+        --noir-taupe: #988686;
+        --noir-brown: #5c4e4e;
+        --panel-width: min(calc(100% - 2rem), 1100px);
+        --panel-padding: clamp(1.25rem, 4.4vw, 3.5rem);
+        --panel-radius: clamp(1.125rem, 2.5vw, 1.75rem);
+        --card-radius: 1.125rem;
+        --skill-tile-size: clamp(3.5rem, 7vw, 4.5rem);
+        --skill-tile-padding: clamp(0.65rem, 1.5vw, 0.9rem);
+      }
+
+      body {
+        color-scheme: light;
+        --bg-color: #eeecec;
+        --header-bg: #e4dfdf;
+        --section-bg: #fdfcfc;
+        --card-bg: #f3f0f0;
+        --card-border: var(--noir-gray);
+        --detail-color: var(--noir-taupe);
+        --text-color: #211d1d;
+        --heading-color: var(--noir-black);
+        --muted-text: var(--noir-brown);
+        --accent-color: var(--noir-brown);
+        --accent-text-on: #ffffff;
+        --nav-bg: var(--noir-black);
+        --nav-text: #ffffff;
+        --footer-bg: var(--bg-color);
+        --footer-text: var(--muted-text);
+        --toggle-track-bg: var(--noir-brown);
+        --toggle-thumb-bg: #ffffff;
+        --toggle-active-bg: var(--noir-brown);
+        --control-bg: #e6e0e0;
+        --control-hover-bg: var(--noir-gray);
+        --control-hover-text: var(--noir-black);
+        --shadow-soft: 0 2px 6px rgb(50 36 36 / 4%), 0 16px 36px rgb(50 36 36 / 7%);
+        --portrait-shadow: 0 12px 24px rgb(50 36 36 / 16%);
+        --preview-shadow: 0 8px 20px rgb(50 36 36 / 13%);
       }
 
       body.dark {
-        --bg-color: #131f17;
-        --text-color: #ede7da;
-        --accent-color: #8fb672;
-        --accent-text-on: #131f17;
-        --header-bg: #131f17;
-        --section-bg: #0e1c13;
-        --card-bg: #1c2b21;
-        --card-border: #33473a;
-        --nav-bg: #131f17;
-        --nav-text: #ede7da;
-        --footer-bg: #131f17;
-        --footer-text: #ede7da;
-        --muted-text: #8fa48d;
-        --toggle-track-bg: #33473a;
-        --toggle-thumb-bg: #ede7da;
-        --toggle-active-bg: #8fb672;
-        --shadow-soft: none;
+        color-scheme: dark;
+        --bg-color: #151313;
+        --header-bg: #322929;
+        --section-bg: #211c1c;
+        --card-bg: #2e2727;
+        --card-border: #5c4e4e;
+        --text-color: #efe8e8;
+        --heading-color: #fff8f8;
+        --muted-text: var(--noir-gray);
+        --accent-color: #e3cece;
+        --accent-text-on: #211c1c;
+        --toggle-active-bg: var(--noir-taupe);
+        --control-bg: #433737;
+        --control-hover-bg: var(--noir-brown);
+        --control-hover-text: var(--heading-color);
+        --shadow-soft: 0 0 0 1px rgb(209 208 208 / 7%), 0 14px 34px rgb(0 0 0 / 25%);
+        --portrait-shadow: 0 12px 26px rgb(0 0 0 / 32%);
+        --preview-shadow: 0 8px 22px rgb(0 0 0 / 35%);
       }
 
       html {
@@ -332,7 +339,7 @@
 
       .toggle-switch input:checked + .toggle-track .toggle-thumb {
         transform: translateX(20px);
-        box-shadow: 0 3px 8px rgba(22, 163, 74, 0.6);
+        box-shadow: 0 2px 4px rgb(0 0 0 / 28%);
       }
 
       .profile-bio {
@@ -359,14 +366,6 @@
         border: 1px solid var(--card-border);
         box-shadow: var(--shadow-soft);
         border-radius: 0;
-      }
-
-      body:not(.dark) main > .section:nth-of-type(odd) {
-        background-color: color-mix(
-          in srgb,
-          var(--warm-cream) 58%,
-          var(--paper-white)
-        );
       }
 
       .section h2 {
@@ -450,7 +449,7 @@
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        background-color: var(--sage);
+        background-color: var(--detail-color);
       }
 
       @media (max-width: 768px) {
@@ -473,21 +472,6 @@
 
       .hero-about .profile img {
         width: 190px;
-      }
-
-      .hero-about-divider {
-        width: 72px;
-        height: 1px;
-        margin: 1.8rem auto 1.65rem;
-        background-color: var(--sage);
-      }
-
-      body.dark .hero-about-divider {
-        background-color: color-mix(
-          in srgb,
-          var(--accent-color) 46%,
-          transparent
-        );
       }
 
       .hero-about-heading {
@@ -731,7 +715,7 @@
         }
       }
 
-      @media (max-width: 768px) {
+      @media (max-width: 1100px) {
         nav {
           align-items: stretch;
           padding: 0.45rem 0.65rem;
@@ -837,7 +821,9 @@
           margin-left: 0;
           padding: 0.55rem 0.75rem;
         }
+      }
 
+      @media (max-width: 768px) {
         header {
           margin-top: 3.75rem;
           padding: 2.25rem 1rem 1.75rem;
@@ -937,7 +923,7 @@
 
       #skills .skills {
         display: grid;
-        grid-template-columns: repeat(9, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 1.5rem 1rem;
         align-items: start;
       }
@@ -956,13 +942,6 @@
         transition: transform 0.3s ease;
       }
 
-      #contact {
-        --contact-target-size: 96px;
-        --contact-logo-size: 88px;
-        --contact-email-logo-size: 118px;
-        --contact-glyph-size: 44px;
-      }
-
       #contact .skill-item a {
         display: grid;
         width: var(--contact-target-size);
@@ -977,7 +956,7 @@
         object-fit: contain;
       }
 
-      body:not(.dark) #contact .skill-item:nth-child(3) .skill-logo {
+      #contact .skill-item:nth-child(3) .skill-logo {
         width: var(--contact-email-logo-size);
         height: var(--contact-email-logo-size);
       }
@@ -1006,10 +985,6 @@
         transition: transform 0.25s ease;
       }
 
-      body.dark #skills .skill-logo-nextjs {
-        filter: invert(1);
-      }
-
       .skill-item small {
         display: block;
         margin-top: 0.65rem;
@@ -1017,201 +992,62 @@
         color: var(--text-color);
       }
 
-      .tech-stack-launcher {
-        display: flex;
-        justify-content: center;
-        margin-top: 0.25rem;
+      #skills .skills,
+      .supporting-skills {
+        max-width: 900px;
+        margin-inline: auto;
       }
 
-      .tech-stack-toggle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.65rem;
-        min-width: 180px;
-        min-height: 46px;
-        padding: 0.7rem 1.15rem;
-        border: 1px solid var(--accent-color);
-        border-radius: 999px;
-        background: transparent;
-        color: var(--accent-color);
-        cursor: pointer;
-        font: inherit;
-        font-size: 0.95rem;
-        font-weight: 700;
-        transition:
-          background-color 0.2s ease,
-          border-color 0.2s ease,
-          color 0.2s ease,
-          transform 0.2s ease;
-      }
-
-      .tech-stack-toggle:hover {
-        background: var(--accent-color);
-        color: var(--accent-text-on);
-        transform: translateY(-2px);
-      }
-
-      .tech-stack-toggle-icon {
-        font-size: 1.15rem;
-        font-weight: 500;
-        line-height: 1;
-        transition: transform 0.25s ease;
-      }
-
-      .tech-stack-toggle[aria-expanded="true"] .tech-stack-toggle-icon {
-        transform: rotate(45deg);
-      }
-
-      .tech-stack-panel {
+      .supporting-skills {
         display: grid;
-        grid-template-rows: 0fr;
-        max-width: 920px;
-        margin: 0 auto;
-        opacity: 0;
-        transition:
-          grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-          margin-top 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.25s ease;
+        gap: 1rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--card-border);
       }
 
-      .tech-stack-panel.is-open {
-        grid-template-rows: 1fr;
-        margin-top: 1.5rem;
-        opacity: 1;
-      }
-
-      .tech-stack-panel-inner {
-        min-height: 0;
-        overflow: hidden;
-      }
-
-      .tech-stack-grid {
+      .supporting-skill-group {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        border: 1px solid var(--card-border);
-        background: var(--card-bg);
+        grid-template-columns: minmax(150px, 0.36fr) minmax(0, 1fr);
+        gap: 0.15rem 1rem;
+        align-items: baseline;
+        overflow-wrap: anywhere;
       }
 
-      .tech-stack-category {
-        min-width: 0;
-        padding: 1.25rem;
-        border-right: 1px solid var(--card-border);
-        border-bottom: 1px solid var(--card-border);
+      .supporting-skill-group h3,
+      .supporting-skill-group p {
+        margin: 0;
+        font-size: clamp(1rem, 1.6vw, 1.15rem);
+        line-height: 1.55;
       }
 
-      .tech-stack-category:nth-child(2n) {
-        border-right: 0;
-      }
-
-      .tech-stack-category--wide {
-        grid-column: 1 / -1;
-        border-right: 0;
-      }
-
-      .tech-stack-category:last-child {
-        border-bottom: 0;
-      }
-
-      .tech-stack-category h3 {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin: 0 0 0.85rem;
+      .supporting-skill-group h3 {
         color: var(--accent-color);
-        font-family: "Montserrat", sans-serif;
-        font-size: 1rem;
-        line-height: 1.35;
       }
 
-      .tech-stack-heading-icon {
-        width: 1.05rem;
-        height: 1.05rem;
-        flex: 0 0 auto;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      .tech-stack-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
-      .tech-stack-tag {
-        display: inline-flex;
-        align-items: center;
-        min-height: 32px;
-        padding: 0.28rem 0.7rem;
-        border: 1px solid var(--card-border);
-        border-radius: 999px;
-        background: var(--section-bg);
+      .supporting-skill-group p {
         color: var(--muted-text);
-        font-size: 0.8rem;
-        font-weight: 500;
-        line-height: 1.3;
-      }
-
-      body:not(.dark) .tech-stack-toggle:hover {
-        border-color: var(--moss-accent);
-        background: var(--moss-accent);
-        color: var(--pine-ink);
-      }
-
-      body:not(.dark) .tech-stack-tag {
-        border-color: var(--sage);
-        background: color-mix(in srgb, var(--sage) 11%, var(--paper-white));
-      }
-
-      body.dark .tech-stack-toggle {
-        border-color: var(--accent-color);
-        color: var(--accent-color);
-      }
-
-      body.dark .tech-stack-toggle:hover {
-        background: var(--accent-color);
-        color: var(--accent-text-on);
-      }
-
-      body.dark .tech-stack-tag {
-        background: var(--bg-color);
-      }
-
-      @media (max-width: 1024px) {
-        #skills .skills {
-          grid-template-columns: repeat(6, minmax(0, 1fr));
-        }
       }
 
       @media (max-width: 768px) {
         #skills .skills {
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
+      }
 
-        .tech-stack-grid {
+      @media (max-width: 540px) {
+        .supporting-skill-group {
           grid-template-columns: minmax(0, 1fr);
-        }
-
-        .tech-stack-category,
-        .tech-stack-category:nth-child(2n),
-        .tech-stack-category--wide {
-          grid-column: auto;
-          padding: 1rem;
-          border-right: 0;
-          border-bottom: 1px solid var(--card-border);
-        }
-
-        .tech-stack-category:last-child {
-          border-bottom: 0;
         }
       }
 
-      @media (max-width: 480px) {
+      @media (max-width: 390px) {
         #skills .skills {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: 0.45rem;
+        }
+
+        #skills .skill-item small {
+          font-size: 0.86rem;
+          overflow-wrap: anywhere;
         }
       }
 
@@ -1237,28 +1073,7 @@
         padding: 1.5rem 2rem;
         border-radius: 0;
         border: 1px solid var(--card-border);
-        background: radial-gradient(
-          circle at top left,
-          var(--card-bg),
-          var(--section-bg)
-        );
-        overflow: hidden;
-      }
-
-      .education-card::before {
-        content: "";
-        position: absolute;
-        top: -40%;
-        left: -20%;
-        width: 60%;
-        height: 140%;
-        background: linear-gradient(
-          120deg,
-          rgba(255, 255, 255, 0.35),
-          rgba(255, 255, 255, 0)
-        );
-        transform: rotate(18deg);
-        pointer-events: none;
+        background: var(--card-bg);
       }
 
       .education-degree {
@@ -1485,11 +1300,6 @@
 
       .bibliography-entry {
         padding: 1.25rem 0;
-        border-block-start: 1px solid var(--card-border);
-      }
-
-      .bibliography-entry:last-child {
-        border-block-end: 1px solid var(--card-border);
       }
 
       .bibliography-entry h3 {
@@ -1636,151 +1446,354 @@
         transform: translateY(-2px) scale(1.05);
       }
 
-      /* Forest palette and flat visual system for dark mode only. */
-      body.dark {
-        color-scheme: dark;
+      /* Shared Gothic noir layout */
+      body nav {
+        box-shadow: 0 4px 16px rgb(0 0 0 / 14%);
       }
 
-      body.dark nav {
-        border-bottom: 1px solid var(--card-border);
+      body nav a:hover,
+      body .mobile-nav-toggle:hover {
+        background-color: var(--noir-brown);
       }
 
-      body.dark footer {
-        border-top: 1px solid var(--card-border);
+      body .hero-about {
+        width: var(--panel-width);
+        margin: 5.5rem auto 0;
+        padding: var(--panel-padding);
+        border-radius: var(--panel-radius);
+        box-shadow: var(--shadow-soft);
+        text-align: left;
       }
 
-      body.dark nav a:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--accent-color) 18%,
-          transparent
-        );
-        color: var(--nav-text);
+      body .hero-about-inner {
+        display: grid;
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.46fr);
+        grid-template-areas:
+          "name portrait"
+          "subtitle portrait"
+          "about about"
+          "bio bio";
+        grid-template-rows: 1fr 1fr auto auto;
+        column-gap: clamp(1.5rem, 6vw, 5rem);
       }
 
-      body.dark .mobile-nav-toggle {
-        border-color: var(--card-border);
+      body .hero-about .profile {
+        grid-area: portrait;
+        align-self: center;
       }
 
-      body.dark .mobile-nav-toggle:hover {
-        border-color: var(--accent-color);
-        background-color: color-mix(
-          in srgb,
-          var(--accent-color) 12%,
-          transparent
-        );
+      body .hero-about .profile img {
+        width: 100%;
+        box-shadow: var(--portrait-shadow);
       }
 
-      body.dark .toggle-track {
-        box-shadow: inset 0 0 0 1px var(--card-border);
+      body .hero-about h1 {
+        grid-area: name;
+        align-self: end;
+        margin: 0 0 0.6rem;
+        color: var(--heading-color);
+        font-size: clamp(3rem, 6.3vw, 5.4rem);
       }
 
-      body.dark .toggle-switch input:checked + .toggle-track .toggle-thumb {
-        box-shadow: 0 0 0 1px var(--accent-text-on);
+      body .hero-about .profile-bio {
+        grid-area: subtitle;
+        align-self: start;
+        font-size: clamp(1rem, 2vw, 1.2rem);
       }
 
-      body.dark .education-card {
+      .profile-bio span {
+        display: block;
+      }
+
+      body .hero-about-divider {
+        display: none;
+      }
+
+      body .hero-about-heading {
+        grid-area: about;
+        margin-top: clamp(1.75rem, 4vw, 3rem);
+        color: var(--heading-color);
+        text-align: left;
+      }
+
+      body .hero-about-copy {
+        grid-area: bio;
+        width: 100%;
+        max-width: 76ch;
+        margin: 0.85rem 0 0;
+      }
+
+      body .container {
+        width: var(--panel-width);
+        padding: 0;
+      }
+
+      body .section {
+        margin: clamp(1.15rem, 3vw, 2rem) 0;
+        padding: var(--panel-padding);
+        border: 0;
+        border-radius: var(--panel-radius);
+      }
+
+      body .section h2 {
+        margin: 0 0 clamp(1.15rem, 3vw, 1.9rem);
+        color: var(--heading-color);
+        font-size: clamp(2rem, 4.2vw, 2.75rem);
+        line-height: 1.12;
+        text-align: left;
+      }
+
+      body :is(.education-cards, .achievement-grid, .publication-list, .experience-timeline) {
+        max-width: none;
+        margin: 0;
+      }
+
+      body :is(.education-card, .achievement-card, .experience-card, .publication-card, .bibliography-entry, .supporting-skills) {
+        border: 0;
+        border-radius: var(--card-radius);
         background: var(--card-bg);
       }
 
-      body.dark .education-card::before {
-        content: none;
+      body :is(.education-card, .achievement-card, .experience-card, .publication-card, .bibliography-entry) {
+        padding: clamp(1rem, 2.5vw, 1.65rem);
       }
 
-      body.dark .button:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--accent-color) 86%,
-          var(--text-color)
-        );
-        box-shadow: none;
+      body .education-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
       }
 
-      body.dark .citation-copy {
-        border-color: var(--accent-color);
-        background: transparent;
+      body .education-card h3 {
+        margin: 0 0 0.55rem;
+        line-height: 1.35;
+      }
+
+      body #skills .skills {
+        max-width: none;
+        padding: 0 0 1.35rem;
+      }
+
+      body #skills .skill-logo {
+        width: var(--skill-tile-size);
+        height: var(--skill-tile-size);
+        padding: var(--skill-tile-padding);
+        background-color: var(--card-bg);
+        border-radius: 1rem;
+      }
+
+      body:not(.dark) #skills :is([data-skill="model-evaluation"], [data-skill="access-control"]) .skill-logo {
+        filter: grayscale(1);
+      }
+
+      body .supporting-skills {
+        max-width: none;
+        padding: clamp(1rem, 2.5vw, 1.4rem);
+      }
+
+      body .experience-timeline {
+        gap: 1.15rem;
+      }
+
+      body .experience-card h3 {
+        font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+      }
+
+      body .experience-role {
+        font-size: 1rem;
+      }
+
+      body .company-role + .company-role {
+        margin-top: 0.65rem;
+      }
+
+      body :is(.experience-toggle, .project-accordion summary) {
+        min-height: 44px;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        background-color: var(--control-bg);
+      }
+
+      body .experience-disclosure {
+        margin-top: 0.65rem;
+      }
+
+      body .publication-list {
+        gap: 0.9rem;
+      }
+
+      body .project-body,
+      body .project-links {
+        border-top: 0;
+      }
+
+      body .project-preview img {
+        border: 0;
+        border-radius: 0.8rem;
+        background-color: var(--noir-gray);
+        box-shadow: var(--preview-shadow);
+      }
+
+      body .project-pipeline {
+        border: 0;
+        border-radius: 0.8rem;
+        background-color: var(--control-bg);
+      }
+
+      body .project-pipeline-step {
+        border: 0;
+        border-radius: 0.6rem;
+        background-color: var(--section-bg);
+      }
+
+      body #contact {
+        --contact-target-size: 68px;
+        --contact-logo-size: 55px;
+        --contact-email-logo-size: 72px;
+        --contact-glyph-size: 32px;
+      }
+
+      body #contact .skills {
+        padding: 0;
+      }
+
+      body #contact .skill-item a {
+        border-radius: 1rem;
+        background-color: var(--card-bg);
+      }
+
+      body :is(.button, .citation-copy, .back-to-top) {
+        background-color: var(--card-bg);
         color: var(--accent-color);
-        box-shadow: none;
+        box-shadow: inset 0 0 0 1px var(--card-border);
       }
 
-      body.dark .citation-copy:hover {
-        border-color: var(--accent-color);
-        background: var(--accent-color);
-        color: var(--accent-text-on);
-        box-shadow: none;
+      body :is(.button, .citation-copy, .back-to-top):hover {
+        background-color: var(--control-hover-bg);
+        color: var(--control-hover-text);
       }
 
-      body.dark .back-to-top:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--accent-color) 86%,
-          var(--text-color)
-        );
-        color: var(--accent-text-on);
-        box-shadow: none;
+      @media (min-width: 960px) {
+        body .experience-timeline > li {
+          display: grid;
+          grid-template-columns: minmax(9rem, 0.22fr) minmax(0, 1fr);
+          align-items: start;
+          gap: 1rem;
+        }
+
+        body .experience-date {
+          padding-top: 0.05rem;
+        }
       }
 
+      @media (max-width: 768px) {
+        body .hero-about {
+          margin-top: 4.65rem;
+        }
+
+        body .education-cards {
+          grid-template-columns: minmax(0, 1fr);
+          grid-auto-rows: auto;
+        }
+      }
+
+      @media (max-width: 760px) {
+        body .hero-about-inner {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "portrait" "name" "subtitle" "about" "bio";
+          grid-template-rows: auto;
+        }
+
+        body .hero-about .profile {
+          width: min(100%, 9rem);
+          margin-bottom: 1.25rem;
+        }
+
+        body .hero-about h1 {
+          font-size: clamp(2.2rem, 10vw, 3rem);
+        }
+
+        body .hero-about .profile-bio {
+          font-size: clamp(0.875rem, 3.5vw, 1rem);
+        }
+      }
+
+      @media (max-width: 480px) {
+        body .hero-about {
+          width: calc(100% - 1rem);
+          padding-inline: 0.875rem;
+        }
+
+        body .hero-about .profile-bio {
+          font-size: 0.8125rem;
+          letter-spacing: -0.01em;
+        }
+      }
+
+      @media (max-width: 355px) {
+        body .hero-about {
+          width: calc(100% - 0.75rem);
+          padding-inline: 0.5rem;
+        }
+
+        body .hero-about .profile-bio {
+          font-size: 0.71875rem;
+        }
+      }
+
+      /* Monochrome icons on the same tiles in dark mode. */
       body.dark #skills .skill-item::before,
       body.dark #skills .skill-item::after {
         content: "";
         position: absolute;
-        left: 50%;
         pointer-events: none;
-        transform: translateX(-50%);
-        transition:
-          transform 0.25s ease,
-          border-color 0.25s ease,
-          background-color 0.25s ease;
+        transition: transform 0.25s ease;
       }
 
       body.dark #skills .skill-item::before {
-        top: 0;
-        width: 64px;
-        height: 64px;
-        box-sizing: border-box;
-        border: 1px solid var(--card-border);
-        border-radius: 12px;
+        inset-block-start: 0;
+        width: var(--skill-tile-size);
+        height: var(--skill-tile-size);
+        border-radius: 1rem;
         background-color: var(--card-bg);
       }
 
       body.dark #skills .skill-item::after {
-        top: 16px;
-        width: 32px;
-        height: 32px;
+        inset-block-start: var(--skill-tile-padding);
+        width: calc(var(--skill-tile-size) - 2 * var(--skill-tile-padding));
+        height: calc(var(--skill-tile-size) - 2 * var(--skill-tile-padding));
         background-color: var(--accent-color);
-        -webkit-mask: var(--dark-skill-icon) center / contain no-repeat;
         mask: var(--dark-skill-icon) center / contain no-repeat;
       }
 
       body.dark #skills .skill-logo,
-      body.dark #skills .skill-logo-nextjs {
-        width: 64px;
-        height: 64px;
+      body.dark #contact .skill-logo {
         opacity: 0;
-        filter: none;
-        transform: none;
       }
 
-      body.dark #skills .skill-item:hover .skill-logo,
-      body.dark #skills .skill-item:focus-within .skill-logo {
-        transform: none;
+      body.dark #skills .skill-item:is(:hover, :focus-within)::before,
+      body.dark #skills .skill-item:is(:hover, :focus-within)::after {
+        transform: translateY(-4px);
       }
 
-      body.dark #skills .skill-item:hover::before,
-      body.dark #skills .skill-item:hover::after,
-      body.dark #skills .skill-item:focus-within::before,
-      body.dark #skills .skill-item:focus-within::after {
-        transform: translate(-50%, -4px);
+      body.dark #contact .skill-item a {
+        position: relative;
       }
 
-      body.dark #skills .skill-item:hover::before,
-      body.dark #skills .skill-item:focus-within::before {
-        border-color: var(--accent-color);
+      body.dark #contact .skill-item a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: var(--contact-glyph-size);
+        height: var(--contact-glyph-size);
+        background-color: var(--accent-color);
+        mask: var(--dark-contact-icon) center / contain no-repeat;
+        pointer-events: none;
       }
 
-      body.dark #skills .skill-item small,
-      body.dark #contact .skill-item small {
-        color: var(--muted-text);
+      body.dark #contact .skill-item a:hover {
+        background-color: var(--control-hover-bg);
       }
 
       body.dark #skills .skill-item[data-skill="python"] {
@@ -1799,103 +1812,12 @@
         --dark-skill-icon: url("assets/skill-icons/mcp.svg");
       }
 
-      body.dark #skills .skill-item[data-skill="ai-security"] {
-        --dark-skill-icon: url("assets/skill-icons/ai-security.svg");
-      }
-
-      body.dark #skills .skill-item[data-skill="javascript"] {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/javascript.svg");
-      }
-
-      body.dark #skills .skill-item[data-skill="typescript"] {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/typescript.svg");
-      }
-
-      body.dark #skills .skill-item[data-skill="transformers"] {
-        --dark-skill-icon: url("assets/skill-icons/transformers.svg");
-      }
-
       body.dark #skills .skill-item[data-skill="model-evaluation"] {
         --dark-skill-icon: url("assets/skill-icons/model-evaluation.svg");
       }
 
-      body.dark #skills .skill-item[data-skill="dynamics365"] {
-        --dark-skill-icon: url("assets/skill-icons/dynamics365.svg");
-      }
-
-      body.dark #skills .skill-item[data-skill="azuredevops"] {
-        --dark-skill-icon: url("assets/skill-icons/azuredevops.svg");
-      }
-
-      body.dark #skills .skill-item[data-skill="sqlite"] {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/sqlite.svg");
-      }
-
-      body.dark #skills .skill-item[data-skill="linux"] {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/linux.svg");
-      }
-
-      body.dark #skills .skill-item[data-skill="docker"] {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/docker.svg");
-      }
-
-      body.dark #skills .skill-item[data-skill="git"] {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/git.svg");
-      }
-
       body.dark #skills .skill-item[data-skill="access-control"] {
         --dark-skill-icon: url("assets/skill-icons/access-control.svg");
-      }
-
-      body.dark #skills .skill-item[data-skill="fastapi"] {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/simple-icons@16.27.1/icons/fastapi.svg");
-      }
-
-      body.dark #skills .skill-item[data-skill="governance-risk"] {
-        --dark-skill-icon: url("https://cdn.jsdelivr.net/npm/lucide-static@1.27.0/icons/scale.svg");
-      }
-
-      body.dark #contact .skill-item {
-        position: relative;
-      }
-
-      body.dark #contact .skill-item a {
-        position: relative;
-        display: grid;
-        width: var(--contact-target-size);
-        height: var(--contact-target-size);
-        margin: 0 auto;
-        place-items: center;
-        box-sizing: border-box;
-        border: 1px solid var(--card-border);
-        border-radius: 50%;
-        background-color: var(--text-color);
-        transition:
-          transform 0.25s ease,
-          border-color 0.25s ease,
-          background-color 0.25s ease;
-      }
-
-      body.dark #contact .skill-item a::after {
-        content: "";
-        position: absolute;
-        width: var(--contact-glyph-size);
-        height: var(--contact-glyph-size);
-        background-color: var(--accent-text-on);
-        -webkit-mask: var(--dark-contact-icon) center / contain no-repeat;
-        mask: var(--dark-contact-icon) center / contain no-repeat;
-      }
-
-      body.dark #contact .skill-logo {
-        width: var(--contact-target-size);
-        height: var(--contact-target-size);
-        opacity: 0;
-      }
-
-      body.dark #contact .skill-item a:hover {
-        border-color: var(--accent-color);
-        background-color: var(--accent-color);
-        transform: translateY(-3px);
       }
 
       body.dark #contact .skill-item:nth-child(1) {
@@ -1908,54 +1830,6 @@
 
       body.dark #contact .skill-item:nth-child(3) {
         --dark-contact-icon: url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/envelope-fill.svg");
-      }
-
-      @media (max-width: 480px) {
-        #contact {
-          --contact-target-size: 80px;
-          --contact-logo-size: 74px;
-          --contact-email-logo-size: 100px;
-          --contact-glyph-size: 38px;
-        }
-      }
-
-      /* Layered botanical palette accents for light mode only. */
-      body:not(.dark) #skills,
-      body:not(.dark) #publications,
-      body:not(.dark) #achievements {
-        background-color: var(--floral-white);
-      }
-
-      body:not(.dark) nav a:hover {
-        background-color: var(--moss-accent);
-        color: var(--pine-ink);
-      }
-
-      body:not(.dark) .mobile-nav-toggle:hover {
-        border-color: var(--moss-accent);
-        background-color: color-mix(
-          in srgb,
-          var(--moss-accent) 28%,
-          transparent
-        );
-      }
-
-      body:not(.dark) .button:hover,
-      body:not(.dark) .citation-copy:hover {
-        border-color: var(--moss-accent);
-        background-color: var(--moss-accent);
-        color: var(--pine-ink);
-        box-shadow: 0 10px 22px rgba(28, 46, 35, 0.16);
-      }
-
-      body:not(.dark) .publication-link:hover {
-        text-decoration-color: var(--moss-accent);
-        text-decoration-thickness: 2px;
-      }
-
-      body:not(.dark) .back-to-top:hover {
-        background-color: var(--moss-accent);
-        color: var(--pine-ink);
       }
 
       @media (max-width: 768px) {
@@ -2091,7 +1965,9 @@
         </div>
         <h1>Zachary Ryan</h1>
         <p class="profile-bio">
-          Incoming Cybersecurity Master’s Student at Brown | U.S. Navy Veteran
+          <span>Cybersecurity Master's Student @ Brown University</span>
+          <span>AI Security Engineer @ Mossberg</span>
+          <span>US Navy Veteran</span>
         </p>
         <div class="hero-about-divider" aria-hidden="true"></div>
         <h2 class="hero-about-heading">About Me</h2>
@@ -2179,17 +2055,6 @@
             <small>PyTorch</small>
           </div>
 
-          <div class="skill-item reveal reveal-up" data-skill="nodejs">
-            <img
-              src="assets/skill-icons/nodejs.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Node.js</small>
-          </div>
-
           <div class="skill-item reveal reveal-up" data-skill="mcp">
             <img
               src="assets/skill-icons/mcp.svg"
@@ -2201,48 +2066,15 @@
             <small>MCP</small>
           </div>
 
-          <div class="skill-item reveal reveal-up" data-skill="ai-security">
+          <div class="skill-item reveal reveal-up" data-skill="nodejs">
             <img
-              src="assets/skill-icons/ai-security.svg"
+              src="assets/skill-icons/nodejs.svg"
               class="skill-logo"
               alt=""
               loading="lazy"
               decoding="async"
             />
-            <small>AI Security</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up" data-skill="javascript">
-            <img
-              src="assets/skill-icons/javascript.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>JavaScript</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up" data-skill="typescript">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>TypeScript</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up" data-skill="transformers">
-            <img
-              src="assets/skill-icons/transformers.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Transformers</small>
+            <small>Node.js</small>
           </div>
 
           <div class="skill-item reveal reveal-up" data-skill="model-evaluation">
@@ -2256,72 +2088,6 @@
             <small>Model Evaluation</small>
           </div>
 
-          <div class="skill-item reveal reveal-up" data-skill="dynamics365">
-            <img
-              src="assets/skill-icons/dynamics365.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Dynamics 365</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up" data-skill="azuredevops">
-            <img
-              src="assets/skill-icons/azuredevops.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Azure DevOps</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up" data-skill="sqlite">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>SQL / SQLite</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up" data-skill="linux">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Linux</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up" data-skill="docker">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Docker</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up" data-skill="git">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Git / GitHub</small>
-          </div>
-
           <div class="skill-item reveal reveal-up" data-skill="access-control">
             <img
               src="assets/skill-icons/access-control.svg"
@@ -2332,194 +2098,20 @@
             />
             <small>Access Control</small>
           </div>
-
-          <div class="skill-item reveal reveal-up" data-skill="fastapi">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>FastAPI</small>
-          </div>
-
-          <div class="skill-item reveal reveal-up" data-skill="governance-risk">
-            <img
-              src="assets/cyber-crime.png"
-              class="skill-logo"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <small>Governance &amp; Risk</small>
-          </div>
         </div>
 
-        <div class="tech-stack-launcher">
-          <button
-            id="tech-stack-toggle"
-            class="tech-stack-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="tech-stack-panel"
-          >
-            <span>Tech Stack</span>
-            <span class="tech-stack-toggle-icon" aria-hidden="true">+</span>
-          </button>
-        </div>
-
-        <div
-          id="tech-stack-panel"
-          class="tech-stack-panel"
-          aria-hidden="true"
-          hidden
-          inert
-        >
-          <div class="tech-stack-panel-inner">
-            <div class="tech-stack-grid">
-              <section
-                class="tech-stack-category"
-                aria-labelledby="stack-security-tools"
-              >
-                <h3 id="stack-security-tools">
-                  <svg
-                    class="tech-stack-heading-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3v8Z"
-                    ></path>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg>
-                  <span>Security tools</span>
-                </h3>
-                <div class="tech-stack-tags">
-                  <span class="tech-stack-tag">Microsoft Defender</span>
-                  <span class="tech-stack-tag">CrowdStrike</span>
-                  <span class="tech-stack-tag">Cisco Umbrella</span>
-                  <span class="tech-stack-tag">Rapid7</span>
-                  <span class="tech-stack-tag">Wireshark</span>
-                  <span class="tech-stack-tag">Nmap</span>
-                  <span class="tech-stack-tag">Mimecast</span>
-                  <span class="tech-stack-tag">Okta</span>
-                </div>
-              </section>
-
-              <section
-                class="tech-stack-category"
-                aria-labelledby="stack-coding-languages"
-              >
-                <h3 id="stack-coding-languages">
-                  <svg
-                    class="tech-stack-heading-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="m18 16 4-4-4-4"></path>
-                    <path d="m6 8-4 4 4 4"></path>
-                    <path d="m14.5 4-5 16"></path>
-                  </svg>
-                  <span>Coding languages</span>
-                </h3>
-                <div class="tech-stack-tags">
-                  <span class="tech-stack-tag">Python</span>
-                  <span class="tech-stack-tag">Java</span>
-                  <span class="tech-stack-tag">JavaScript</span>
-                  <span class="tech-stack-tag">TypeScript</span>
-                  <span class="tech-stack-tag">Bash</span>
-                  <span class="tech-stack-tag">PowerShell</span>
-                  <span class="tech-stack-tag">HTML</span>
-                  <span class="tech-stack-tag">CSS</span>
-                  <span class="tech-stack-tag">SQL</span>
-                </div>
-              </section>
-
-              <section
-                class="tech-stack-category"
-                aria-labelledby="stack-cloud-it-tools"
-              >
-                <h3 id="stack-cloud-it-tools">
-                  <svg
-                    class="tech-stack-heading-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M17.5 19H6a4 4 0 0 1-.7-7.9A7 7 0 0 1 18.8 9a5 5 0 0 1-1.3 10Z"
-                    ></path>
-                  </svg>
-                  <span>Cloud &amp; IT tools</span>
-                </h3>
-                <div class="tech-stack-tags">
-                  <span class="tech-stack-tag">Microsoft Azure</span>
-                  <span class="tech-stack-tag">Azure DevOps</span>
-                  <span class="tech-stack-tag">Dynamics 365</span>
-                  <span class="tech-stack-tag">Linux</span>
-                  <span class="tech-stack-tag">TCP/IP</span>
-                  <span class="tech-stack-tag">Freshservice</span>
-                  <span class="tech-stack-tag">Git</span>
-                  <span class="tech-stack-tag">GitHub</span>
-                </div>
-              </section>
-
-              <section
-                class="tech-stack-category"
-                aria-labelledby="stack-development"
-              >
-                <h3 id="stack-development">
-                  <svg
-                    class="tech-stack-heading-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="m12 2 8 4-8 4-8-4 8-4Z"></path>
-                    <path d="m4 12 8 4 8-4"></path>
-                    <path d="m4 18 8 4 8-4"></path>
-                  </svg>
-                  <span>Development stack</span>
-                </h3>
-                <div class="tech-stack-tags">
-                  <span class="tech-stack-tag">Node.js</span>
-                  <span class="tech-stack-tag">React</span>
-                  <span class="tech-stack-tag">Next.js</span>
-                  <span class="tech-stack-tag">FastAPI</span>
-                  <span class="tech-stack-tag">Flask</span>
-                  <span class="tech-stack-tag">Java Swing</span>
-                  <span class="tech-stack-tag">SQLite</span>
-                  <span class="tech-stack-tag">Docker</span>
-                </div>
-              </section>
-              <section
-                class="tech-stack-category tech-stack-category--wide"
-                aria-labelledby="stack-ai-ml-development"
-              >
-                <h3 id="stack-ai-ml-development">
-                  <svg
-                    class="tech-stack-heading-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <rect x="6" y="6" width="12" height="12" rx="2"></rect>
-                    <path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"></path>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg>
-                  <span>AI &amp; ML Development</span>
-                </h3>
-                <div class="tech-stack-tags">
-                  <span class="tech-stack-tag">PyTorch</span>
-                  <span class="tech-stack-tag">Transformers</span>
-                  <span class="tech-stack-tag">Model Training</span>
-                  <span class="tech-stack-tag">Model Evaluation</span>
-                  <span class="tech-stack-tag">SentencePiece / BPE</span>
-                  <span class="tech-stack-tag">Safetensors</span>
-                  <span class="tech-stack-tag">MCP</span>
-                  <span class="tech-stack-tag">AI Tool Integration</span>
-                  <span class="tech-stack-tag">Tool Reliability Testing</span>
-                </div>
-              </section>
-            </div>
+        <div class="supporting-skills">
+          <div class="supporting-skill-group">
+            <h3>Engineering</h3>
+            <p>TypeScript · FastAPI · SQLite · Docker · Linux</p>
+          </div>
+          <div class="supporting-skill-group">
+            <h3>Security tools</h3>
+            <p>Rapid7 · CrowdStrike · Microsoft Defender · Cisco Umbrella</p>
+          </div>
+          <div class="supporting-skill-group">
+            <h3>Enterprise platforms</h3>
+            <p>Dynamics 365 · Azure DevOps · Microsoft Azure</p>
           </div>
         </div>
       </section>
@@ -2539,7 +2131,7 @@
                   <h4 class="experience-role">Associate AI Security Engineer</h4>
                   <p class="experience-meta">Dec 2026 – Present</p>
                 </div>
-                <p class="experience-summary">I build and test internal AI tools at Mossberg, focusing on secure access to company data and reliable results.</p>
+                <p class="experience-summary">Builds and tests internal AI tools with a focus on secure data access and reliable results.</p>
                 <details class="experience-disclosure">
                   <summary class="experience-toggle">
                     <span class="experience-expand">Expand experience</span>
@@ -2577,7 +2169,7 @@
                   <h4 class="experience-role">Artificial Intelligence Intern</h4>
                   <p class="experience-meta">Aug – Dec 2026</p>
                 </div>
-                <p class="experience-summary">I worked with finance and operations teams to automate reporting and bring AI into their everyday workflows.</p>
+                <p class="experience-summary">Partnered with finance and operations teams to automate reporting and integrate AI into everyday workflows.</p>
                 <details class="experience-disclosure">
                   <summary class="experience-toggle">
                     <span class="experience-expand">Expand experience</span>
@@ -2619,7 +2211,7 @@
                 <p class="experience-role">Cybersecurity Intern</p>
                 <p class="experience-meta">Philadelphia, PA · Hybrid</p>
               </div>
-              <p class="experience-summary">I supported enterprise security operations at Brixmor, working across incident triage, vulnerability management, and AI policy.</p>
+              <p class="experience-summary">Supported enterprise security operations through incident triage, vulnerability management, and AI policy work.</p>
               <details class="experience-disclosure">
                 <summary class="experience-toggle">
                   <span class="experience-expand">Expand experience</span>
@@ -2656,7 +2248,7 @@
                 <p class="experience-role">Machinist’s Mate, Nuclear Reactor Department</p>
                 <p class="experience-meta">Norfolk, VA · On-site</p>
               </div>
-              <p class="experience-summary">I helped keep reactor support systems running safely through watchstanding, troubleshooting, and training junior sailors.</p>
+              <p class="experience-summary">Helped keep reactor support systems running safely through watchstanding, troubleshooting, and training junior sailors.</p>
               <details class="experience-disclosure">
                 <summary class="experience-toggle">
                   <span class="experience-expand">Expand experience</span>
@@ -2982,7 +2574,7 @@
         /* Compact, keyboard-accessible navigation for phone-sized screens. */
         const mobileNavToggle = document.getElementById("mobile-nav-toggle");
         const mobileNavContent = document.getElementById("primary-nav-content");
-        const mobileNavQuery = window.matchMedia("(max-width: 768px)");
+        const mobileNavQuery = window.matchMedia("(max-width: 1100px)");
 
         document.body.classList.add("mobile-nav-enabled");
 
@@ -3076,66 +2668,6 @@
             behavior: reducedMotion ? "auto" : "smooth",
           });
         });
-
-        /* Optional tech-stack panel below Skills. */
-        const techStackToggle = document.getElementById("tech-stack-toggle");
-        const techStackPanel = document.getElementById("tech-stack-panel");
-        let techStackTimer = null;
-        let techStackFrame = null;
-
-        function setTechStackPanel(open) {
-          if (!techStackToggle || !techStackPanel) return;
-
-          if (techStackTimer !== null) {
-            window.clearTimeout(techStackTimer);
-            techStackTimer = null;
-          }
-
-          if (techStackFrame !== null) {
-            window.cancelAnimationFrame(techStackFrame);
-            techStackFrame = null;
-          }
-
-          techStackToggle.setAttribute("aria-expanded", String(open));
-          techStackPanel.setAttribute("aria-hidden", String(!open));
-
-          if (open) {
-            techStackPanel.hidden = false;
-            techStackPanel.removeAttribute("inert");
-
-            if (reducedMotion) {
-              techStackPanel.classList.add("is-open");
-            } else {
-              techStackFrame = window.requestAnimationFrame(() => {
-                techStackPanel.classList.add("is-open");
-                techStackFrame = null;
-              });
-            }
-            return;
-          }
-
-          techStackPanel.setAttribute("inert", "");
-          techStackPanel.classList.remove("is-open");
-
-          if (reducedMotion) {
-            techStackPanel.hidden = true;
-          } else {
-            techStackTimer = window.setTimeout(() => {
-              if (techStackToggle.getAttribute("aria-expanded") === "false") {
-                techStackPanel.hidden = true;
-              }
-              techStackTimer = null;
-            }, 400);
-          }
-        }
-
-        if (techStackToggle && techStackPanel) {
-          techStackToggle.addEventListener("click", () => {
-            const shouldOpen =
-              techStackToggle.getAttribute("aria-expanded") !== "true";
-            setTechStackPanel(shouldOpen);
-          });
-        }
 
         /* Citation controls use fixed text only and keep feedback scoped to the active button. */
         const citationStatus = document.getElementById("citation-status");
