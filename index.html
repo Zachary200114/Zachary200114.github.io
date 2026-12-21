@@ -2385,7 +2385,7 @@
           </article>
 
           <article class="publication-card scroll-reveal" aria-labelledby="reactorbench-title">
-            <h3 id="reactorbench-title">ReactorBench-LM</h3>
+            <h3 id="reactorbench-title">ReactorBench-LM - A From-Scratch Transformer for Event Sequence Modeling</h3>
             <p class="publication-venue">Language model training &amp; evaluation</p>
             <p class="project-summary">
               A from-scratch PyTorch Transformer that tests whether a small model
@@ -2436,11 +2436,11 @@
           </article>
 
           <article class="publication-card scroll-reveal" aria-labelledby="threatsequence-title">
-            <h3 id="threatsequence-title">ThreatSequence</h3>
-            <p class="publication-venue">Security operations prototype</p>
+            <h3 id="threatsequence-title">ThreatSequence - SIEM Lab for Behavioral Analytics &amp; Detection Engineering</h3>
+            <p class="publication-venue">SIEM lab &amp; detection engineering</p>
             <p class="project-summary">
-              Walk through a simulated security incident, from the first alert
-              to an analyst’s review of the evidence and response options.
+              Investigate alerts across synthetic enterprise logs, track cases,
+              and compare how rules and machine learning models detect suspicious activity.
             </p>
             <details class="project-accordion">
               <summary>
@@ -2449,29 +2449,38 @@
               </summary>
               <div class="project-body">
                 <p>
-                  The Next.js dashboard groups related alerts into a timeline and
-                  maps behavior to MITRE ATT&amp;CK. The analysis view brings the
-                  simulated assessment, supporting signals, and response guidance
-                  together for review.
+                  Daybook opens on a daily alert brief. From there, an analyst can
+                  follow an alert into linked logs, compare account activity with
+                  its past behavior and peers, and record findings in a case.
+                  The private lab supports session imports, watch rules, and
+                  shared case notes. An optional local Ollama model highlights
+                  evidence for review while detection scores are computed separately.
+                </p>
+                <p>
+                  I generated <strong>1,235,649 events</strong> across 30 days for
+                  500 fictional employees. On an eight-day holdout with 122 planted
+                  cases, random forest achieved <strong>75.9% F1</strong> versus
+                  59.1% for the correlation rules at their default threshold.
                 </p>
                 <figure class="project-preview">
                   <img
-                    src="assets/project-screenshots/threatsequence.webp"
-                    width="1400"
-                    height="732"
+                    src="assets/project-screenshots/threatsequence-daybook.webp"
+                    width="1440"
+                    height="940"
                     loading="lazy"
                     decoding="async"
-                    alt="ThreatSequence incident analysis interface showing supporting signals and a simulated risk assessment"
+                    alt="ThreatSequence Daybook showing daily alert counts and recent cases in the synthetic archive"
                   />
                   <figcaption>
-                    The analysis view for a simulated incident.
+                    Daybook’s daily brief shows affected accounts, critical alerts,
+                    and recent cases for the selected date.
                   </figcaption>
                 </figure>
               </div>
             </details>
             <div class="publication-footer project-links">
               <a class="publication-link" href="https://github.com/Zachary200114/ThreatSequence" target="_blank" rel="noopener noreferrer">View Code ↗</a>
-              <a class="publication-link" href="https://threat-sequence.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a class="publication-link" href="https://threat-sequence.vercel.app" target="_blank" rel="noopener noreferrer">Explore Demo ↗</a>
             </div>
           </article>
         </div>
